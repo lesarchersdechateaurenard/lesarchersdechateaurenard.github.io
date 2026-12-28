@@ -26,17 +26,59 @@ const active=r=>['En attente','Validée'].includes(r.status),left=(x,s)=>s.n*s.m
 function show(html){$('view').innerHTML=html;msg('');window.scrollTo(0,0)}
 const matches=(q,p)=>q.scope==='Tous'||q.scope===p
 let editing=null
+function sjTarget_(rules,age,level){
+ const row=rules?.levels?.find(v=>v.name===level&&v.ages.includes(age))
+ return row?{dist:row.m+' m',face:row.cm+' cm'}:null
+}
+function euroSJ(cents){return (cents/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'})}
+function sjLevel(){
+ const field=k=>$('a'+e.qs.findIndex(q=>q.id===k)),age=field('age').value,level=field('level'),old=level.value
+ level.replaceChildren(new Option(age?'Choisir le niveau':'Choisir la catégorie d’abord',''))
+ for(const l of e.youth.levels)if(l.ages.includes(age))level.add(new Option(l.name,l.name,false,l.name===old))
+ const g=sjTarget_(e.youth,age,level.value)
+ $('sjHelp').textContent=g?g.dist+' · '+g.face+(level.value==='Jeunes Débutants'?' · Première année de tir et peu d’entraînement.':''):'Sélectionne le dernier niveau validé par l’arbitre.'
+}
+function sjSetup(){
+ const i=e.qs.findIndex(q=>q.id==='level')
+ $('wrap'+i).insertAdjacentHTML('afterend','<p class="para" id="sjHelp" aria-live="polite"></p>')
+ for(const key of ['age','level'])$('a'+e.qs.findIndex(q=>q.id===key)).addEventListener('change',sjLevel)
+ sjLevel()
+}
+
+function clubForm(){
+ const form=$('reg'),submit=form.querySelector('button.go')
+ submit.id='clubSubmit'
+ if($('path')){
+ $('faceHelp').hidden=true
+ $('path').options[0].text='Sans aménagement'
+ $('path').options[1].text='Archer para avec aménagement'
+ }
+ submit.insertAdjacentHTML('beforebegin','<div id="clubList"></div>')
+ submit.insertAdjacentHTML('afterend',' <button id="clubNext" type="submit">Envoyer et inscrire un autre archer</button>')
+ form.prepend(Object.assign(document.createElement('section'),{id:'common',innerHTML:'<h2>Contact du club ou du parent</h2>'}))
+ for(const key of ['club','mail','phone']){
+ const i=e.qs.findIndex(q=>q.id===key)
+ if(i>=0)$('common').append($('wrap'+i))
+ }
+ if(e.youth){
+ $('starts').parentElement.querySelector('h2').textContent='Départ unique'
+ $('common').insertAdjacentHTML('beforebegin','<p>'+esc(e.youth.version)+' · '+esc(e.slots[0].label)+'</p><small>Licence FFTA valide à présenter. Passeport du jeune archer recommandé. Chaque jeune doit pouvoir armer son arc seul.</small>')
+ }
+ $('clubList').textContent=euroSJ(e.youth.cents)+' sur place si inscription validée.'
+}
 function register(row=null){
  gear.clear()
  editing=row
- show('<a href="concours.html">← Nos concours</a>'+'<h1>'+esc(e.name)+'</h1><p>'+esc(when(e))+' · '+esc(e.place)+'</p><form id="reg"><section>'+(e.para?e.t===0?'<label class="para"><input id="path" type="checkbox" onchange="pathChange()" '+(row?.path==='Para'?'checked':'')+'>Archer para</label><small id="paraHelp" hidden>Départ 1 uniquement. Indique les besoins matériels dans Aménagement, sans données médicales.</small>':select('path',e.t===2?'Épreuve':'Parcours',row?.path==='Para'?(e.t===2?'Championnat régional para':'Para'):(e.t===2?'TAE':'Standard'),e.t===2?['TAE','Championnat régional para']:['Standard','Para'],'onchange="pathChange()"'):'')+e.qs.map((q,i)=>{
+ show('<a href="concours.html">← Nos concours</a>'+'<h1>'+esc(e.name)+'</h1><p>'+esc(when(e))+' · '+esc(e.place)+'</p><form id="reg"><section>'+(e.para?e.t===0?'<label class="para"><input id="path" type="checkbox" onchange="pathChange()" '+(row?.path==='Para'?'checked':'')+'>Archer para</label><small id="paraHelp" hidden>Départ 1 uniquement. Indique les besoins matériels dans Aménagement, sans données médicales.</small>':select('path',e.t===2?'Épreuve':'Parcours',row?.path==='Para'?(e.t===2?'TAE para':'Para'):(e.t===2?'TAE':'Standard'),e.t===2?['TAE','TAE para']:['Standard','Para'],'onchange="pathChange()"'):'')+e.qs.map((q,i)=>{
  const id='a'+i,l=q.label+(q.req?' *':''),v=row?.a[q.id]||''
  return '<div id="wrap'+i+'">'+(q.kind==='Multiple'?'<b>'+esc(l)+'</b>'+options(q).map((opt,j)=>tick(id+'_'+j,opt,v.split(' • ').includes(opt))).join(''):q.kind==='Liste'?select(id,l,v,['',...options(q)]).replace('></option>', ' value="">Choisir…</option>'):q.kind==='Paragraphe'?'<label>'+esc(l)+'<textarea id="'+id+'">'+esc(v)+'</textarea></label>':input(id,l,v,q.kind==='E-mail'?'email':'text'))+'</div>'
- }).join('')+'</section><section><h2>Départs</h2><p id="faceHelp" class="para"></p><div id="starts"></div><div id="equipment" hidden><label><input type="checkbox" id="customGear">Changer d’arme ou de blason selon le départ</label><div id="variations"></div></div><p>* Obligatoire · Paiement sur place · Validation manuelle</p><button class="go">'+(row?'Enregistrer la modification':'Envoyer l’inscription')+'</button></section></form>')
+ }).join('')+'</section><section><h2>Départs</h2><p id="faceHelp" class="para"></p><div id="starts"></div><div id="taeChoices"></div><div id="regionalChoices"></div><div id="equipment" hidden><label><input type="checkbox" id="customGear">Changer d’arme ou de blason selon le départ</label><div id="variations"></div></div><p>* Obligatoire · Paiement sur place · Validation manuelle</p><button class="go">'+(row?'Enregistrer la modification':'Envoyer l’inscription')+'</button></section></form>')
  if(e.t===0){
  const j=e.qs.findIndex(q=>q.id==='comment')
  if(j>=0)$('equipment').after($('wrap'+j))
  }
+ if(e.youth)sjSetup()
+ if(e.youth)clubForm()
  pathChange();$('reg').addEventListener('change',()=>{formFace();pathChange()});$('reg').onsubmit=submitReg
 }
 const route=()=>e.para&&(e.t===0?$('path').checked:$('path').selectedIndex===1)?'Para':'Standard'
@@ -144,17 +186,66 @@ function formFace(){
  box.textContent=!a.age||!a.arc?'Choisis ta catégorie et ton arme.':!available?'Combinaison non prévue. Contacte le club.':(a.age==='U11'?'10 m':'18 m')+' · '+(choice?'Blason simple ou trispot de ':rule.startsWith('Triple')?'Trispot de ':'Blason simple de ')+rule.slice(-2)+' cm'
  return available
 }
+// FFTA novembre 2026 p. 123, TAE individuel uniquement.
+function taeTarget_(s,age,arc,race){
+ const i=['U11','U13','U15','U18','U21','S1','S2','S3'].indexOf(age)
+ if(!s||i<0||!['National','International'].includes(race)||!['Classique','Poulies','Barebow'].includes(arc))return null
+ if(s.taeMode&&s.taeMode!=='Au choix'&&s.taeMode!==race)return null
+ const intl=race==='International',cl=arc==='Classique'
+ if((intl&&arc==='Barebow')||(!cl&&!i))return null
+ const metres=intl?(cl?[20,30,40,60,70,70,70,60]:[0,40,40,50,50,50,50,50]):(cl?[15,20,30,50,50,50,50,50]:[0,30,30,50,50,50,50,50])
+ return {arc,race,dist:metres[i]+' m',face:i<3?'80 cm':intl&&!cl?'80 cm réduit au 5':'122 cm'}
+}
+
+function taeForm(){return e.t===2&&route()==='Standard'&&e.taeVersion===1}
+function taeAge(){return $('a'+e.qs.findIndex(q=>q.id==='age'))?.value}
+function renderTae(){
+ const box=$('taeChoices')
+ if(!taeForm()){box.innerHTML='';return}
+ const age=taeAge()
+ const races=['National','International']
+ const menu=(id,label,v,list)=>select(id,label,v,list.length===1?list:['',...list],'required').replace('></option>',' value="">Choisir…</option>')
+ const ids=Array.from(document.querySelectorAll('[name=depart]:checked'),el=>+el.value)
+ box.innerHTML=ids.map(i=>{
+ const s=e.slots[i],old=editing?.slot===s.id?editing.a:{}
+ const bows=['Classique','Poulies','Barebow'].filter(b=>races.some(r=>taeTarget_(s,age,b,r)))
+ if(!bows.length)return '<p>Choisis ta catégorie d’âge pour le départ '+(i+1)+'.</p>'
+ const prev=$('taeBow'+i)?.value??old.arc
+ const arc=bows.length===1?bows[0]:bows.includes(prev)?prev:''
+ const allowed=races.filter(r=>bows.some(b=>(!arc||arc===b)&&taeTarget_(s,age,b,r)))
+ const saved=$('taeRace'+i)?.value??old.race
+ const race=allowed.length===1?allowed[0]:allowed.includes(saved)?saved:''
+ const target=taeTarget_(s,age,arc,race)
+ return '<fieldset style="min-width:0;margin:10px 0;border:1px solid #bbcddd;border-radius:10px"><legend>Départ '+(i+1)+'</legend>'+
+ menu('taeBow'+i,'Arme',arc,bows)+menu('taeRace'+i,'Épreuve',race,allowed)+
+ '<p aria-live="polite" style="background:#e5f4ed;color:#123d32;padding:10px;border-radius:8px"><b>'+(target?'Distance '+target.dist+' · Blason '+target.face:'Choisis ton arme et ton épreuve')+'</b></p>'+
+ (arc==='Barebow'?'<small>Arc nu (Barebow) · National uniquement</small>':'')+'</fieldset>'
+ }).join('')
+}
+function taeChoice(i,age){return taeTarget_(e.slots[i],age,$('taeBow'+i)?.value,$('taeRace'+i)?.value)}
+function openForPath(s,p){return e.t===2&&p==='Para'?(s.paraOpen??left(e,s)):left(e,s)}
 function pathChange(){
  const p=route()
+ if(e.youth){
+ $('starts').innerHTML='<input name="depart" type="checkbox" value="0" checked hidden>'+esc(e.slots[0].label)
+ e.qs.forEach((q,i)=>{$('wrap'+i).hidden=!matches(q,p)})
+ return
+ }
  if($('paraHelp'))$('paraHelp').hidden=p!=='Para'
  const keep=new Set(Array.from(document.querySelectorAll('[name=depart]:checked'),x=>Number(x.value)))
- e.qs.forEach((q,i)=>{const box=$('wrap'+i);box.hidden=!matches(q,p);box.querySelectorAll('input,textarea,select').forEach(x=>x.disabled=box.hidden)})
+ e.qs.forEach((q,i)=>{const box=$('wrap'+i);box.hidden=!matches(q,p)||taeForm()&&['arc','dist','face'].includes(q.id);box.querySelectorAll('input,textarea,select').forEach(x=>x.disabled=box.hidden)})
  formFace()
  const young=e.t===0&&$('a'+e.qs.findIndex(q=>q.id==='age'))?.value==='U11'
  const paraFace=$('a'+e.qs.findIndex(q=>q.id==='paraface'))?.value
  const dist=p==='Para'?$('a'+e.qs.findIndex(q=>q.id==='paradist'))?.value:young?'10 m':'18 m'
- const places=s=>dist==='10 m'&&s.u11!=null?s.u11:dist==='15 m'&&s.mid!=null?s.mid:left(e,s)
- $('starts').innerHTML=e.slots.map((s,i)=>(e.t===0?p!=='Para'||i===0:matches(s,p))?'<label class="line"><input type="'+(editing?'radio':'checkbox')+'" name="depart" value="'+i+'" '+(editing?.slot===s.id?'checked':left(e,s)<=0&&!e.rules?'disabled':keep.has(i)||e.t===0&&p==='Para'?'checked':'')+'>D'+(i+1)+' · '+esc(s.label)+' · '+(p==='Para'&&e.rules&&(!dist||dist==='À confirmer')?'Distance à confirmer':e.rules&&p==='Para'&&paraFace&&review_(e,{path:p,a:{paradist:dist,paraface:paraFace}})?'Liste d’attente · vérification du greffe':places(s)>0?places(s)+' disponibles':e.rules?'Liste d’attente uniquement':'Complet')+'</label>':'').join('')
+ const places=s=>dist==='10 m'&&s.u11!=null?s.u11:dist==='15 m'&&s.mid!=null?s.mid:openForPath(s,p)
+ $('starts').innerHTML=e.slots.map((s,i)=>(e.t===0?p!=='Para'||i===0:matches(s,p))?'<label class="line"><input type="'+(editing?'radio':'checkbox')+'" name="depart" value="'+i+'" '+((editing?.slot===s.id&&(!taeForm()||!keep.size))?'checked':openForPath(s,p)<=0&&!e.rules?'disabled':keep.has(i)||e.t===0&&p==='Para'?'checked':'')+'>D'+(i+1)+' · '+esc(s.label)+(taeForm()&&s.taeMode&&s.taeMode!=='Au choix'?' · '+esc(s.taeMode)+' uniquement':'')+' · '+(p==='Para'&&e.rules&&(!dist||dist==='À confirmer')?'Distance à confirmer':e.rules&&p==='Para'&&paraFace&&review_(e,{path:p,a:{paradist:dist,paraface:paraFace}})?'Liste d’attente · vérification du greffe':places(s)>0?places(s)+' disponibles':e.rules?'Liste d’attente uniquement':'Complet')+'</label>':'').join('')
+ renderTae()
+ const cr=$('regionalChoices')
+ const selected=Array.from(document.querySelectorAll('[name=depart]:checked'),el=>+el.value)
+ const eligible=e.t===2&&p==='Para'&&e.regionalPara===true&&selected.length
+ cr.innerHTML=eligible?'<h3>Championnat régional para</h3><p>Coche le départ pour lequel tu souhaites participer. Le greffe confirmera ta demande.</p>'+
+ selected.map(i=>tick('regional'+i,'Départ '+(i+1)+' · '+e.slots[i].label,!!$('regional'+i)?.checked)).join(''):''
  renderGear()
 }
 function submitReg(ev){
@@ -162,18 +253,25 @@ function submitReg(ev){
  if(!formFace())return msg('Vérifie la catégorie et le type d’arc.')
  if(!editing&&e.state!=='Ouvert')return
  for(const [i,q] of e.qs.entries()){
- if(!matches(q,p))continue
+ if(!matches(q,p)||taeForm()&&['arc','dist','face'].includes(q.id))continue
  const id='a'+i
  a[q.id]=q.kind==='Multiple'?options(q).filter((_,j)=>$(id+'_'+j).checked).join(' • '):val(id)
  if(q.req&&!a[q.id]){$('wrap'+i).scrollIntoView({block:'center'});return msg('À compléter · '+q.label)}
  }
+ if(e.t===2&&p==='Para'){a.dist=a.paraDistTAE;a.face=a.paraFaceTAE}
  a.lic=a.lic.toUpperCase().replace(/\s/g,'')
  const ids=Array.from(document.querySelectorAll('[name=depart]:checked'),x=>+x.value)
  if(e.t===0&&p==='Para'&&ids.some(i=>i!==0))return msg('Départ 1 uniquement.')
  if(!ids.length)return msg('Sélectionne un départ.')
+ if(e.t===2&&p==='Para'&&e.regionalPara===true)a._regionalSlots=ids.filter(i=>$('regional'+i)?.checked).map(i=>e.slots[i].id)
+ if(taeForm()){
+ const choices=ids.map(i=>taeChoice(i,a.age))
+ if(choices.some(v=>!v))return msg('Vérifie les armes et les épreuves des départs sélectionnés.')
+ a._tae=choices.map((v,k)=>({slot:e.slots[ids[k]].id,arc:v.arc,race:v.race}))
+ }
  for(const i of ids){
  const s=e.slots[i]
- if((!e.rules&&left(e,s)<=0&&editing?.slot!==s.id)||e.rows.some(r=>r!==editing&&r.slot===s.id&&active(r)&&r.a.lic===a.lic))return msg('D'+(i+1)+' complet ou licence déjà inscrite. Aucun ajout.')
+ if((!e.youth&&!e.rules&&openForPath(s,p)<=0&&editing?.slot!==s.id)||!e.youth&&e.rows.some(r=>r!==editing&&r.slot===s.id&&active(r)&&r.a.lic===a.lic))return msg('D'+(i+1)+' complet ou licence déjà inscrite. Aucun ajout.')
  }
 if(!$('equipment').hidden&&$('customGear').checked){
  a._gear=[]
@@ -185,9 +283,25 @@ if(!$('equipment').hidden&&$('customGear').checked){
  a._gear.push({slot:e.slots[i].id,arc,tri})
  }
 }
+const another=e.youth&&ev.submitter?.id==='clubNext'
 document.body.inert=true
 
  api({action:'inscriptionClub',id:e.id,ids:ids.map(i=>e.slots[i].id),path:p,answers:a}).then(result=>{
+ if(e.youth){
+ const status=result.ok?.[0]?.status
+ if(!['En attente','Liste d’attente'].includes(status))throw Error()
+ const notice='<p role="status"><b>'+esc(a.prenom+' '+a.nom)+'</b> · '+(status==='En attente'?'En attente de validation':'Liste d’attente · aucune place réservée')+'</p>'
+ if(!another)return show('<article><h1>Demande enregistrée</h1>'+notice+'</article>')
+ if(Number.isInteger(result.ok[0].remaining))e.slots[0].n=result.ok[0].remaining
+ register()
+ for(const key of ['club','mail']){
+ const i=e.qs.findIndex(q=>q.id===key)
+ if(i>=0)$('a'+i).value=a[key]||''
+ }
+ $('reg').insertAdjacentHTML('beforebegin',notice+'<h2>Nouvel archer</h2>')
+ window.scrollTo(0,0)
+ return
+ }
  if(Array.isArray(result.ok))return show('<article><h1>Test enregistré</h1>'+result.ok.map(v=>'<p>Départ '+esc(v.number)+' · '+(v.status==='Liste d’attente'?'Liste d’attente · aucune place réservée':'En attente de validation · place réservée')+'</p>').join('')+'<p>Aucun courriel envoyé.</p></article>')
  if(result.ok!==true)throw Error()
  show('<article><h1>Test enregistré</h1>En attente de validation du club. Aucun courriel envoyé.</article>')
