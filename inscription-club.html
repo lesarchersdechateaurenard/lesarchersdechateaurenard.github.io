@@ -55,18 +55,19 @@ function clubForm(){
  }
  submit.insertAdjacentHTML('beforebegin','<div id="clubList"></div>')
  submit.insertAdjacentHTML('afterend',' <button id="clubNext" type="submit">Envoyer et inscrire un autre archer</button>')
- form.prepend(Object.assign(document.createElement('section'),{id:'common',innerHTML:'<h2>Contact du club ou du parent</h2>'}))
- for(const key of ['club','mail','phone']){
- const i=e.qs.findIndex(q=>q.id===key)
- if(i>=0)$('common').append($('wrap'+i))
- }
+ const section=form.querySelector('section')
+ const field=key=>$('wrap'+e.qs.findIndex(q=>q.id===key))
+ section.prepend(field('mail'))
+ field('lic').after(field('club'))
+
  if(e.youth){
  $('starts').parentElement.querySelector('h2').textContent='Départ unique'
- $('common').insertAdjacentHTML('beforebegin','<p>'+esc(e.youth.version)+' · '+esc(e.slots[0].label)+'</p><small>Licence FFTA valide à présenter. Passeport du jeune archer recommandé. Chaque jeune doit pouvoir armer son arc seul.</small>')
+ section.insertAdjacentHTML('beforebegin','<p>'+esc(e.youth.version)+' · '+esc(e.slots[0].label)+'</p><small>Licence FFTA valide à présenter. Passeport du jeune archer recommandé. Chaque jeune doit pouvoir armer son arc seul.</small>')
  }
  $('clubList').textContent=euroSJ(e.youth.cents)+' sur place si inscription validée.'
 }
 function register(row=null){
+ if(e.youth)e.qs=e.qs.filter(q=>q.id!=='phone')
  gear.clear()
  editing=row
  show('<a href="concours.html">← Nos concours</a>'+'<h1>'+esc(e.name)+'</h1><p>'+esc(when(e))+' · '+esc(e.place)+'</p><form id="reg"><section>'+(e.para?e.t===0?'<label class="para"><input id="path" type="checkbox" onchange="pathChange()" '+(row?.path==='Para'?'checked':'')+'>Archer para</label><small id="paraHelp" hidden>Départ 1 uniquement. Indique les besoins matériels dans Aménagement, sans données médicales.</small>':select('path',e.t===2?'Épreuve':'Parcours',row?.path==='Para'?(e.t===2?'TAE para':'Para'):(e.t===2?'TAE':'Standard'),e.t===2?['TAE','TAE para']:['Standard','Para'],'onchange="pathChange()"'):'')+e.qs.map((q,i)=>{
