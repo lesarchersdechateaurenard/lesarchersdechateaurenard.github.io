@@ -29,7 +29,9 @@
 #agenda p{color:#425876;font-size:14px}
 #agenda #go{display:block;padding:15px;background:#ff912b;color:#102342;text-align:center;border-radius:10px;font-weight:bold;text-decoration:none}
 #agenda #go[hidden]{display:none}
-@media(max-width:780px){#agenda{grid-template-columns:1fr}#agenda .days{gap:2px}}</style></head>
+@media(max-width:780px){#agenda{grid-template-columns:1fr}#agenda .days{gap:2px}}#agenda .days .marked{position:relative;font-weight:800}#agenda .marked:after{content:"";position:absolute;bottom:2px;left:calc(50% - 4px);border-radius:50%;background:#c94400;width:8px;height:8px}
+#paca{margin:24px 0 42px}#pacaShow{border:0;background:#112c50;color:white;padding:13px 16px;border-radius:10px;font:inherit;cursor:pointer}#selection{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}#selection a{display:grid;gap:6px;border:1px solid #ccdbea;border-top:4px solid #ff912b;border-radius:14px;background:white;color:#10294c;padding:18px;text-decoration:none}#selection a:hover,#selection a:focus-visible{background:#edf5ff}#selection strong{font-size:1.16rem}#selection b{margin-top:6px;color:#164e85;text-decoration:underline}#selection small{font-size:15px}
+</style></head>
  <body>
   <header class="site-header">
    <div class="container head">
@@ -120,7 +122,7 @@
 <div class="dates">
 <div class="bar"><button id="prev" aria-label="Mois précédent">‹</button><strong id="month" aria-live="polite"></strong><button id="next" aria-label="Mois suivant">›</button></div>
 <div class="days" id="days"></div>
-<p>Sélectionne un jour ou choisis une période. Les jours colorés indiquent ta sélection.</p>
+<p>Sélectionne un jour ou choisis une période. Les points orange signalent les concours de notre sélection PACA. Choisis un jour pour voir les liens.</p>
 <div class="quick"><button id="weekend">Ce week-end</button><button id="whole">Mois affiché</button><button id="future">12 mois à venir</button></div>
 </div>
 <div class="params">
@@ -129,10 +131,14 @@
 <label>Discipline<select id="sport"><option value="">Toutes les disciplines</option></select></label>
 <div class="range"><label>Du<input id="from" type="date"></label><label>Au<input id="to" type="date"></label></div>
 <p id="info" aria-live="polite"></p>
-<a id="go" href="https://www.ffta.fr/competitions" target="_blank" rel="noopener">Voir les concours sur la FFTA ↗</a>
+<a id="go" href="https://www.ffta.fr/competitions" target="_blank" rel="noopener">Calendrier complet FFTA ↗</a>
 <p>Les résultats et les mandats disponibles s’ouvrent sur le site officiel. Pour inclure les concours sur plusieurs jours, élargis la période.</p>
 <button id="reset">Réinitialiser les filtres</button>
-</div></div></main>
+</div></div>
+<section id="paca" aria-labelledby="titrePaca"><h2 id="titrePaca">Sélection de concours en PACA</h2>
+<p>Liens vérifiés le 29 décembre 2026. Consulte la fiche officielle avant ton déplacement pour connaître les horaires et les éventuels changements.</p>
+<button id="pacaShow">Toute la sélection de janvier 2027</button>
+<div id="selection" aria-live="polite"></div></section></main>
   <footer class="site-footer">
    <div class="container foot">
     <div class="footer-brand">
@@ -182,8 +188,29 @@ function options(){
 }
 function range(a,b){$('from').value=stamp(a);$('to').value=stamp(b);cursor=month(a);render()}
 function full(){range(cursor,month(cursor,1,0))}
+const picks=[["2027-01-02","2027-01-03",84,"Vedène",103,26690],["2027-01-02","2027-01-03",84,"Vedène",118,26691],["2027-01-02","2027-01-03",6,"Mouans-Sartoux",103,27972],["2027-01-09","2027-01-10",84,"Cavaillon",103,26692],["2027-01-09","2027-01-09",84,"Cavaillon · Jeunes",408,27913],["2027-01-09","2027-01-10",13,"Miramas",103,26695],["2027-01-09","2027-01-10",83,"Le Muy",103,26697],["2027-01-16","2027-01-17",4,"Manosque",103,26700],["2027-01-16","2027-01-17",13,"Marseille",103,26702],["2027-01-23","2027-01-24",13,"Istres",103,26704],["2027-01-30","2027-01-31",13,"Saint-Martin-de-Crau",103,26711]]
+function matchesRegion([,,dep,,sport]){
+ return ($('dep').value?dep===Number($('dep').value):deps().includes(dep))&&(!$('sport').value||sport===Number($('sport').value))
+}
+function showLinks(a,b){
+ const list=$('selection');list.replaceChildren()
+ const format=s=>date(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})
+ for(const row of picks.filter(matchesRegion)){
+ const [start,end,dep,city,sport,id]=row
+ if(!a||!b||b<a||a>end||b<start)continue
+ const link=document.createElement('a')
+ link.href='https://www.ffta.fr/epreuve/'+id
+ link.target='_blank';link.rel='noopener noreferrer'
+ for(const [tag,value] of [['small',(start===end?format(start):date(start).getDate()+' – '+format(end))+' '+start.slice(0,4)],['strong',city+' ('+pad(dep)+')'],['span',disciplines[sport]],['b','Fiche FFTA ↗']]){
+ const node=document.createElement(tag);node.textContent=value;link.append(node)
+ }
+ list.append(link)
+ }
+ if(!list.children.length)list.textContent='Aucun lien dans cette sélection pour ces filtres. Consulte le calendrier complet de la FFTA ci-dessus.'
+}
 function render(){
  const a=$('from').value,b=$('to').value
+ showLinks(a,b)
  const grid=$('days');grid.replaceChildren()
  $('month').textContent=cursor.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})
  for(const day of ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']){
@@ -195,7 +222,9 @@ function render(){
  btn.textContent=n;btn.setAttribute('aria-label',d.toLocaleDateString('fr-FR',{dateStyle:'full'}))
  btn.setAttribute('aria-pressed',String(v>=a&&v<=b))
  if(v===stamp(today))btn.setAttribute('aria-current','date')
- btn.onclick=()=>range(d,d);grid.append(btn)
+ const count=picks.filter(row=>matchesRegion(row)&&row[0]<=v&&row[1]>=v).length
+ if(count){btn.className='marked';btn.setAttribute('aria-label',btn.textContent+' '+$('month').textContent+', '+count+' épreuve'+(count>1?'s':''))}
+ btn.onclick=()=>{range(d,d);$('paca').scrollIntoView({block:'nearest'})};grid.append(btn)
  }
  const ids=$('dep').value?[Number($('dep').value)]:deps()
  const url=new URL('https://www.ffta.fr/competitions')
@@ -219,6 +248,9 @@ $('to').onchange=render
 $('reset').onclick=()=>{$('region').value='';$('sport').value='';options();cursor=month(today);full()}
 options()
 try{const [r,d,s]=JSON.parse(localStorage.getItem('filtresRegionaux')||'[]');if(regions[r])$('region').value=r;options();if(deps().includes(Number(d)))$('dep').value=d;if(disciplines[s])$('sport').value=s}catch{}
+$('pacaShow').onclick=()=>{$('region').value='PACA';options();$('sport').value='';cursor=month(date(picks[0][0]));full()}
+const first=picks.find(row=>matchesRegion(row)&&row[1]>=stamp(today))
+if(first)cursor=month(date(first[0]))
 full()
 })()</script>
 </body>
