@@ -203,7 +203,7 @@ function range(a,b){$('from').value=stamp(a);$('to').value=stamp(b);cursor=month
 function full(){range(cursor,month(cursor,1,0))}
 let meetings=[],loaded=false
 function visible(e){
- return e.end>=stamp(today)&&$('region').value!=='Occitanie'&&(!$('dep').value||e.dep===Number($('dep').value))&&(!$('sport').value||e.sport===Number($('sport').value))
+ return e.end>=stamp(today)&&$('region').value!=='Occitanie'&&(!$('dep').value||e.dep===Number($('dep').value))&&(!$('sport').value||e.sport===Number($('sport').value)||e.extraSports?.includes(Number($('sport').value)))
 }
 function merge(d){
  const result=[]
@@ -213,14 +213,20 @@ function merge(d){
  else result.push({...e})
  }
  // Rapprocher à chaque lecture, même après remplacement du flux PACA.
- const cityKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').replace(/\bST\b/g,'SAINT').trim().replace(/^SANARY SUR MER$/,'SANARY')
- for(const e of d.excel||[]){
+ const cityKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').replace(/\bST\b/g,'SAINT').trim().replace(/ S ARGENS$/,' SUR ARGENS').replace(/^SANARY SUR MER$/,'SANARY')
+ for(const source of d.excel||[]){
+  const e={...source}
+  if(e.sport===111&&/debutant/i.test(cityKey([e.title,e.type].join(' '))))e.extraSports=[407]
   const matches=result.filter(x=>cityKey(x.city)===cityKey(e.city)&&x.start<=e.end&&x.end>=e.start&&
    (x.sport===e.sport||[111,112].includes(e.sport)||[111,112].includes(x.sport)))
   if(!matches.length)result.push({...e})
   else if(matches.length===1){
    const x=matches[0]
-   if(x.start===e.start&&x.end===e.end&&x.sport===e.sport){
+   if(x.start===e.start&&x.end===e.end&&(x.sport===e.sport||e.extraSports?.includes(x.sport))){
+    if(!x.fixed&&(!x.ffta||e.fixed||e.fftaIds?.includes(x.ffta))){
+     x.fftaIds=e.fftaIds;x.federalLabels=e.federalLabels
+    }
+    x.extraSports=e.extraSports
     if(e.fixed&&!x.fixed)x.ffta=e.fixed
     if(!x.ffta){x.ffta=e.ffta||'';x.review||=e.review}
     for(const k of ['club','approval','targets','type','title','discipline','dep'])x[k]||=e[k]
@@ -250,7 +256,11 @@ function cards(a,b){
  if(e.club)add(body,'small',[e.club,e.approval&&'Agrément '+e.approval,e.type,e.targets&&e.targets+' cibles'].filter(Boolean).join(' · '))
  const links=add(card,'div','')
  function link(label,url){const n=add(links,'a',label);n.target='_blank';n.rel='noopener noreferrer';n.href=url}
- if(/^\d+$/.test(e.ffta))link('Fiche FFTA ↗','https://www.ffta.fr/epreuve/'+e.ffta)
+ const ids=(e.fftaIds||[e.ffta]).filter(id=>/^\d+$/.test(id))
+ if(ids.length)for(const id of ids){
+  const name=ids.length>1?'FFTA · '+(e.federalLabels?.[id]||id):'Fiche FFTA'
+  link(name+' ↗','https://www.ffta.fr/epreuve/'+id)
+ }
  else add(links,'small',e.review?'Fiche à vérifier':'Fiche à venir')
  if(e.link?.startsWith('https://www.tirarcpaca.fr/'))link('Comité PACA ↗',e.link)
  }
