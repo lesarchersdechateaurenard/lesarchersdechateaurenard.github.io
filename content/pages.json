@@ -255,51 +255,8 @@
       "slug": "galerie.html",
       "title": "Galerie photos",
       "lead": "Retrouvez les photos des entraînements et des événements du club.",
-      "sections": [
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "title": "Concours en salle",
-              "text": "Voir les photos des concours et événements en salle.",
-              "link_label": "Voir les photos",
-              "link_url": "photos-salle.html"
-            },
-            {
-              "title": "Extérieur",
-              "text": "Entraînements et événements en extérieur.",
-              "link_label": "Voir les photos",
-              "link_url": "photos-exterieur.html"
-            }
-          ]
-        },
-        {
-          "type": "notice",
-          "body": "De nouvelles photos seront publiées au fil des événements du club."
-        }
-      ]
-    },
-    {
-      "slug": "photos-salle.html",
-      "title": "Photos — concours en salle",
-      "lead": "Souvenirs des concours et événements en salle.",
-      "sections": [
-        {
-          "type": "gallery",
-          "heading": "Galerie de photos en salle"
-        }
-      ]
-    },
-    {
-      "slug": "photos-exterieur.html",
-      "title": "Photos — extérieur",
-      "lead": "Entraînements et événements en extérieur.",
-      "sections": [
-        {
-          "type": "gallery",
-          "heading": "Galerie de photos en extérieur"
-        }
-      ]
+      "sections": [],
+      "categories": []
     },
     {
       "slug": "contact.html",

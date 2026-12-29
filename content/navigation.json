@@ -44,20 +44,7 @@
     {
       "label": "Photos",
       "url": "galerie.html",
-      "children": [
-        {
-          "label": "Galerie",
-          "url": "galerie.html"
-        },
-        {
-          "label": "En salle",
-          "url": "photos-salle.html"
-        },
-        {
-          "label": "En extérieur",
-          "url": "photos-exterieur.html"
-        }
-      ]
+      "children": []
     },
     {
       "label": "Contact",
