@@ -150,6 +150,7 @@
       const isHome = page.slug === "index.html";
       const isSpecial = ["mandats.html", "departs.html", "resultats.html", "inscriptions.html"].includes(page.slug);
       if (isHome) {
+        sections.filter(s => s.type === "gallery").forEach(s => renderSection(main, s));
         const hero = document.querySelector(".hero");
         if (hero) {
           setText(hero.querySelector(".eyebrow"), page.eyebrow);

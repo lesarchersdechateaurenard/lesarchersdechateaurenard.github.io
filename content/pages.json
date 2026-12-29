@@ -34,6 +34,15 @@
         {
           "type": "notice",
           "body": "**Une question ?** Contactez le club depuis la page dédiée."
+        },
+        {
+          "type": "gallery",
+          "photos": [
+            {
+              "image": "/assets/img/eb1698d2-1958-4284-ba7a-84879dcda38b.jpg",
+              "caption": ""
+            }
+          ]
         }
       ]
     },
