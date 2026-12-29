@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Recherchez les concours de tir à l’arc en PACA et en Occitanie." name="description"/>
+  <title>
+   Calendrier régional — Les Archers de Châteaurenard
+  </title>
+  <link href="assets/css/style.css" rel="stylesheet"/>
+ <style>#agenda{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:20px auto 36px;color:#10294c;font:16px/1.45 system-ui}
+#agenda *{box-sizing:border-box;min-width:0}
+#agenda>div{border:1px solid #d5deea;background:white;padding:clamp(12px,2.4vw,27px);border-radius:18px}
+#agenda .bar,#agenda .quick,#agenda .range{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#agenda .bar{font-size:1.25rem;text-transform:capitalize}
+#agenda .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:20px 0}
+#agenda .days span{font-size:13px;font-weight:bold;padding:6px 0}
+#agenda button,#agenda select,#agenda input{border:1px solid #cad6e5;background:white;color:#10294c;font:inherit;border-radius:9px;padding:10px;width:100%}
+#agenda button{cursor:pointer;font-weight:600;width:auto}
+#agenda .days button{padding:10px 0;border-color:transparent}
+#agenda .days button[aria-pressed=true]{background:#dcecff;color:#14396d}
+#agenda .days button[aria-current=date]{border:2px solid #e86c09}
+#agenda button:hover,#agenda .days button:hover{background:#ffdfb6}
+#agenda .bar button{padding:3px 15px;font-size:26px}
+#agenda .quick{flex-wrap:wrap}
+#agenda .quick button,#agenda #reset{font-size:14px;flex:auto}
+#agenda label{display:block;font-weight:650;margin-bottom:12px;flex:1}
+#agenda select,#agenda input{margin-top:4px;font-weight:400}
+#agenda p{color:#425876;font-size:14px}
+#agenda #go{display:block;padding:15px;background:#ff912b;color:#102342;text-align:center;border-radius:10px;font-weight:bold;text-decoration:none}
+#agenda #go[hidden]{display:none}
+@media(max-width:780px){#agenda{grid-template-columns:1fr}#agenda .days{gap:2px}}</style></head>
+ <body>
+  <header class="site-header">
+   <div class="container head">
+    <a class="brand" href="index.html">
+     <span aria-hidden="true" class="brand-mark">
+      🏹
+     </span>
+     <span class="brand-name">
+      Les Archers
+      <br/>
+      de Châteaurenard
+     </span>
+    </a>
+    <button aria-controls="main-navigation" aria-expanded="false" aria-label="Ouvrir le menu" class="menu-toggle" type="button">
+     ☰
+    </button>
+    <nav aria-label="Navigation principale" id="main-navigation">
+     <ul class="main-menu">
+      <li>
+       <a href="index.html">
+        Accueil
+       </a>
+      </li>
+      <li class="has-dropdown">
+       <a aria-expanded="false" aria-haspopup="true" href="club.html">
+        Le club
+        <span aria-hidden="true">
+         ▾
+        </span>
+       </a>
+       <ul class="dropdown">
+        <li>
+         <a href="club.html">
+          Présentation
+         </a>
+        </li>
+        <li>
+         <a href="dirigeants.html">
+          Les dirigeants
+         </a>
+        </li>
+        <li>
+         <a href="horaires.html">
+          Horaires et lieux
+         </a>
+        </li>
+        <li>
+         <a href="adhesions.html">
+          Adhésions
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li class="has-dropdown">
+       <a aria-expanded="false" aria-haspopup="true" href="concours.html">
+        Concours
+        <span aria-hidden="true">
+         ▾
+        </span>
+       </a>
+       <ul class="dropdown">
+        <li>
+         <a href="concours.html">
+          Nos concours
+         </a>
+        </li>
+        <li>
+         <a href="calendrier-regional.html">Calendrier régional</a></li><li><a href="resultats.html">
+          Résultats
+         </a>
+        </li>
+       </ul>
+      </li>
+      <li><a href="galerie.html">Photos</a></li>
+      <li>
+       <a href="contact.html">
+        Contact
+       </a>
+      </li>
+     </ul>
+    </nav>
+   </div>
+  </header>
+  <main class="container">
+<h1 class="page-title">Calendrier régional</h1>
+<p class="lead">Trouve les concours de tir à l’arc en PACA et en Occitanie.</p>
+<div id="agenda">
+<div class="dates">
+<div class="bar"><button id="prev" aria-label="Mois précédent">‹</button><strong id="month" aria-live="polite"></strong><button id="next" aria-label="Mois suivant">›</button></div>
+<div class="days" id="days"></div>
+<p>Sélectionne un jour ou choisis une période. Les jours colorés indiquent ta sélection.</p>
+<div class="quick"><button id="weekend">Ce week-end</button><button id="whole">Mois affiché</button><button id="future">12 mois à venir</button></div>
+</div>
+<div class="params">
+<label>Région<select id="region"><option value="">PACA et Occitanie</option><option>PACA</option><option>Occitanie</option></select></label>
+<label>Département<select id="dep"></select></label>
+<label>Discipline<select id="sport"><option value="">Toutes les disciplines</option></select></label>
+<div class="range"><label>Du<input id="from" type="date"></label><label>Au<input id="to" type="date"></label></div>
+<p id="info" aria-live="polite"></p>
+<a id="go" href="https://www.ffta.fr/competitions" target="_blank" rel="noopener">Voir les concours sur la FFTA ↗</a>
+<p>Les résultats et les mandats disponibles s’ouvrent sur le site officiel. Pour inclure les concours sur plusieurs jours, élargis la période.</p>
+<button id="reset">Réinitialiser les filtres</button>
+</div></div></main>
+  <footer class="site-footer">
+   <div class="container foot">
+    <div class="footer-brand">
+     <span aria-hidden="true" class="footer-mark">
+      🏹
+     </span>
+     <strong>
+      Les Archers
+      <br/>
+      de Châteaurenard
+     </strong>
+    </div>
+    <p class="footer-slogan">
+     Tir à l’arc, une passion à partager
+    </p>
+    <a href="contact.html#mentions-legales">
+     Mentions légales &amp; RGPD
+    </a>
+    <span>
+     ©
+     <span id="year">
+     </span>
+     Les Archers de Châteaurenard
+    </span>
+   </div>
+  </footer>
+  <script src="assets/js/navigation.js"></script>
+  <script src="assets/js/main.js">
+  </script>
+   <script src="assets/js/theme.js"></script>
+  <script>(()=>{
+const $=id=>document.getElementById(id)
+const regions={PACA:[4,5,6,13,83,84],Occitanie:[9,11,12,30,31,32,34,46,48,65,66,81,82]}
+const names={4:'Alpes-de-Haute-Provence',5:'Hautes-Alpes',6:'Alpes-Maritimes',9:'Ariège',11:'Aude',12:'Aveyron',13:'Bouches-du-Rhône',30:'Gard',31:'Haute-Garonne',32:'Gers',34:'Hérault',46:'Lot',48:'Lozère',65:'Hautes-Pyrénées',66:'Pyrénées-Orientales',81:'Tarn',82:'Tarn-et-Garonne',83:'Var',84:'Vaucluse'}
+const disciplines={103:'Tir à 18 m',102:'Tir à l’arc extérieur',107:'Campagne',108:'3D',109:'Nature',110:'Beursault',116:'Run archery',117:'Para-tir extérieur',118:'Para-tir à 18 m',113:'Jeunes',115:'Poussins',111:'Loisirs',406:'Loisirs confirmés',407:'Loisirs débutants',408:'Loisirs tous niveaux',114:'Rencontres loisirs',112:'Divers'}
+for(const [id,title] of Object.entries(disciplines))$('sport').add(new Option(title,id))
+const pad=n=>String(n).padStart(2,'0')
+const stamp=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+const date=s=>new Date(s+'T12:00:00')
+const today=date(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'}))
+const month=(d,n=0,day=1)=>new Date(d.getFullYear(),d.getMonth()+n,day,12)
+let cursor=month(today)
+const deps=()=>regions[$('region').value]||Object.values(regions).flat()
+function options(){
+ $('dep').replaceChildren(new Option('Tous les départements',''))
+ for(const d of deps())$('dep').add(new Option(pad(d)+' · '+names[d],d))
+}
+function range(a,b){$('from').value=stamp(a);$('to').value=stamp(b);cursor=month(a);render()}
+function full(){range(cursor,month(cursor,1,0))}
+function render(){
+ const a=$('from').value,b=$('to').value
+ const grid=$('days');grid.replaceChildren()
+ $('month').textContent=cursor.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})
+ for(const day of ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']){
+ const label=document.createElement('span');label.textContent=day;grid.append(label)
+ }
+ for(let n=1;n<=month(cursor,1,0).getDate();n++){
+ const d=month(cursor,0,n),v=stamp(d),btn=document.createElement('button')
+ if(n===1)btn.style.gridColumnStart=String((d.getDay()+6)%7+1)
+ btn.textContent=n;btn.setAttribute('aria-label',d.toLocaleDateString('fr-FR',{dateStyle:'full'}))
+ btn.setAttribute('aria-pressed',String(v>=a&&v<=b))
+ if(v===stamp(today))btn.setAttribute('aria-current','date')
+ btn.onclick=()=>range(d,d);grid.append(btn)
+ }
+ const ids=$('dep').value?[Number($('dep').value)]:deps()
+ const url=new URL('https://www.ffta.fr/competitions')
+ for(const d of ids)url.searchParams.append('dep[]',d>20?d+1:d)
+ if($('sport').value)url.searchParams.set('discipline',$('sport').value)
+ url.searchParams.set('start',a);url.searchParams.set('end',b)
+ $('go').href=url.href
+ $('go').hidden=!a||!b||a>b
+ $('info').textContent=$('go').hidden?'Vérifie les dates de début et de fin.':ids.length===1?names[ids[0]]:ids.length+' départements sélectionnés'
+ try{localStorage.setItem('filtresRegionaux',JSON.stringify(['region','dep','sport'].map(k=>$(k).value)))}catch{}
+}
+$('prev').onclick=()=>{cursor=month(cursor,-1);full()}
+$('next').onclick=()=>{cursor=month(cursor,1);full()}
+$('whole').onclick=full
+$('weekend').onclick=()=>{let sat=new Date(today);sat.setDate(sat.getDate()+6-(sat.getDay()||7));const sun=new Date(sat);sun.setDate(sat.getDate()+1);range(sat,sun)}
+$('future').onclick=()=>{let end=new Date(today);end.setFullYear(end.getFullYear()+1);range(today,end)}
+$('region').onchange=()=>{options();render()}
+$('dep').onchange=$('sport').onchange=render
+$('from').onchange=()=>{if($('from').value)cursor=month(date($('from').value));render()}
+$('to').onchange=render
+$('reset').onclick=()=>{$('region').value='';$('sport').value='';options();cursor=month(today);full()}
+options()
+try{const [r,d,s]=JSON.parse(localStorage.getItem('filtresRegionaux')||'[]');if(regions[r])$('region').value=r;options();if(deps().includes(Number(d)))$('dep').value=d;if(disciplines[s])$('sport').value=s}catch{}
+full()
+})()</script>
+</body>
+</html>
