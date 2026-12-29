@@ -720,12 +720,9 @@
       "title": "TROPHEE DEPARTEMENTAL DES MIXTES 13",
       "type": "Trophée des mixtes",
       "targets": "",
-      "review": true,
-      "ffta": "",
-      "choices": [
-        "25650",
-        "28328"
-      ]
+      "review": false,
+      "ffta": "25650",
+      "fixed": "25650"
     },
     {
       "start": "2027-04-04",
