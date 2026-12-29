@@ -313,7 +313,7 @@ function cards(a,b){
  add(body,'strong',e.city+(e.dep?' ('+pad(e.dep)+')':'')).className='place'
  if(e.start!==e.end)add(body,'small','Jusqu’au '+end.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))
  const note=e.officialTitles.length&&e.title===e.excelTitle?null:e.title
- const details=[discipline,note].filter(t=>t&&!titles.some(title=>title.toLowerCase()===t.toLowerCase()))
+ const details=[...new Set([discipline,note])].filter(t=>t&&!titles.some(title=>title.toLowerCase()===t.toLowerCase()))
  if(details.length)add(body,'p',details.join(' · '))
  if(e.club)add(body,'small',[e.club,e.approval&&'Agrément '+e.approval,e.type,e.targets&&e.targets+' cibles'].filter(Boolean).join(' · '))
  const links=add(card,'div','')
