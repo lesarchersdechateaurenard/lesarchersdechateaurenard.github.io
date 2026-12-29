@@ -73,10 +73,6 @@
       "lead": "Le bureau et les personnes qui font vivre le club.",
       "sections": [
         {
-          "type": "notice",
-          "body": "Les noms, fonctions et coordonnées sont à compléter par le club."
-        },
-        {
           "type": "table",
           "heading": "Le bureau",
           "rows": [
@@ -85,7 +81,7 @@
               "col2": "LLORENS PHILIPPE"
             },
             {
-              "col1": "Secretaire",
+              "col1": "Secrétariat",
               "col2": "LLORENS AURORE"
             },
             {
@@ -94,7 +90,59 @@
             },
             {
               "col1": "Responsables sportifs",
-              "col2": "Regis Christian /VINCENZA Romain"
+              "col2": "LLORENS PHILIPPE / REGIS Christian"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Le conseil d’administration",
+          "rows": [
+            {
+              "col1": "Membre",
+              "col2": "VOGT ROMAIN"
+            },
+            {
+              "col1": "Membre",
+              "col2": "PIERRON MICHAUD LOUIS"
+            },
+            {
+              "col1": "Membre",
+              "col2": "GINOUX GILBERT"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Entraîneurs, initiateurs et encadrants du club",
+          "rows": [
+            {
+              "col1": "Entraîneur",
+              "col2": "LLORENS PHILIPPE"
+            },
+            {
+              "col1": "Initiateur",
+              "col2": "A VENIR "
+            },
+            {
+              "col1": "Encadrant",
+              "col2": "VINCENZA LLORENS MAYLIS"
+            },
+            {
+              "col1": "Encadrant ",
+              "col2": "VOGT ROMAIN"
+            },
+            {
+              "col1": "Encadrant ",
+              "col2": "REGIS CHRISTIAN"
+            },
+            {
+              "col1": "Encadrant ",
+              "col2": "VINCENZA ROMAIN"
+            },
+            {
+              "col1": "Encadrant ",
+              "col2": "LLORENS CHRISTINE"
             }
           ]
         }
