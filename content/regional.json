@@ -750,18 +750,19 @@
       "title": "TOURNOI DEPARTEMENTAL POUSSIN",
       "type": "Tournoi U11 ou U11-U13",
       "targets": "",
-      "review": true,
-      "ffta": "",
-      "choices": [
-        "25649",
-        "28327",
-        "28445"
-      ],
+      "review": false,
+      "ffta": "25649",
       "federalLabels": {
         "25649": "TOURNOI DEPARTEMENTAL POUSSIN",
         "28327": "TOURNOI DEPARTEMENTAL POUSSIN",
         "28445": "RENCONTRE TREMPLIN U11-U13"
-      }
+      },
+      "fixed": "25649",
+      "fftaIds": [
+        "25649",
+        "28327",
+        "28445"
+      ]
     },
     {
       "start": "2027-03-20",
