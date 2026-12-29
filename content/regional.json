@@ -316,7 +316,10 @@
       "type": "2x18M Valide + Para",
       "targets": "15",
       "review": false,
-      "ffta": "26690"
+      "ffta": "26690",
+      "federalLabels": {
+        "26690": "SALLE JANVIER VEDENE"
+      }
     },
     {
       "start": "2027-01-02",
@@ -331,7 +334,10 @@
       "type": "2X18M",
       "targets": "14",
       "review": false,
-      "ffta": "27972"
+      "ffta": "27972",
+      "federalLabels": {
+        "27972": "TIR"
+      }
     },
     {
       "start": "2027-01-09",
@@ -346,7 +352,10 @@
       "type": "2x18M Valide + Para",
       "targets": "13",
       "review": false,
-      "ffta": "26695"
+      "ffta": "26695",
+      "federalLabels": {
+        "26695": "CONCOURS SALLE 18M"
+      }
     },
     {
       "start": "2027-01-09",
@@ -361,7 +370,10 @@
       "type": "CD84 + Finales Valide + Para",
       "targets": "15",
       "review": false,
-      "ffta": "26692"
+      "ffta": "26692",
+      "federalLabels": {
+        "26692": "CONCOURS SALLE - CAVAILLON"
+      }
     },
     {
       "start": "2027-01-09",
@@ -376,7 +388,10 @@
       "type": "CD83 Adultes + Finales Valide + Para",
       "targets": "14",
       "review": false,
-      "ffta": "26697"
+      "ffta": "26697",
+      "federalLabels": {
+        "26697": "CONCOURS SELECTIF 2X18M - CHAMPIONNAT DU VAR"
+      }
     },
     {
       "start": "2027-01-16",
@@ -391,7 +406,10 @@
       "type": "2x18M Valide + Para",
       "targets": "14",
       "review": false,
-      "ffta": "26700"
+      "ffta": "26700",
+      "federalLabels": {
+        "26700": "2X18M MANOSQUE"
+      }
     },
     {
       "start": "2027-01-16",
@@ -406,7 +424,10 @@
       "type": "2X18M",
       "targets": "11",
       "review": false,
-      "ffta": "26699"
+      "ffta": "26699",
+      "federalLabels": {
+        "26699": "TIR 18M 2027"
+      }
     },
     {
       "start": "2027-01-23",
@@ -421,7 +442,10 @@
       "type": "CD04 Valide + Para",
       "targets": "12",
       "review": false,
-      "ffta": "26706"
+      "ffta": "26706",
+      "federalLabels": {
+        "26706": "CONCOURS SALLE 18M DIGNE LES BAINS"
+      }
     },
     {
       "start": "2027-01-23",
@@ -436,7 +460,10 @@
       "type": "2x18M Valide + Para",
       "targets": "24",
       "review": false,
-      "ffta": "26704"
+      "ffta": "26704",
+      "federalLabels": {
+        "26704": "2 X 18M - ISTRES"
+      }
     },
     {
       "start": "2027-01-23",
@@ -451,7 +478,10 @@
       "type": "2x18M Valide + Para",
       "targets": "14",
       "review": false,
-      "ffta": "26708"
+      "ffta": "26708",
+      "federalLabels": {
+        "26708": "SALLE SANARY"
+      }
     },
     {
       "start": "2027-01-23",
@@ -466,7 +496,10 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": "27882"
+      "ffta": "27882",
+      "federalLabels": {
+        "27882": "TROPHEE DES MIXTES"
+      }
     },
     {
       "start": "2027-01-30",
@@ -481,7 +514,10 @@
       "type": "CD13 (Finales?)",
       "targets": "24",
       "review": false,
-      "ffta": "26711"
+      "ffta": "26711",
+      "federalLabels": {
+        "26711": "CHAMPIONNAT DEPARTEMENTAL 13"
+      }
     },
     {
       "start": "2027-01-30",
@@ -496,7 +532,10 @@
       "type": "CD83 Jeunes +Finales",
       "targets": "15",
       "review": false,
-      "ffta": "26712"
+      "ffta": "26712",
+      "federalLabels": {
+        "26712": "CHAMPIONNAT DÉPARTEMENTAL 83 JEUNES TIR À18M"
+      }
     },
     {
       "start": "2027-02-06",
@@ -511,7 +550,15 @@
       "type": "Rencontre débutants",
       "targets": "14",
       "review": false,
-      "ffta": ""
+      "ffta": "25989",
+      "fftaIds": [
+        "25989",
+        "25990"
+      ],
+      "federalLabels": {
+        "25989": "RASSEMBLEMENT JEUNES VAROIS",
+        "25990": "RASSEMBLEMENT DEBUTANTS VAROIS"
+      }
     },
     {
       "start": "2027-02-06",
@@ -526,7 +573,10 @@
       "type": "2X18M",
       "targets": "14",
       "review": false,
-      "ffta": "26713"
+      "ffta": "26713",
+      "federalLabels": {
+        "26713": "CONCOURS MON'ARC CLUB"
+      }
     },
     {
       "start": "2027-02-07",
@@ -541,7 +591,10 @@
       "type": "2X18M + Finales Indiv.",
       "targets": "14",
       "review": false,
-      "ffta": "26714"
+      "ffta": "26714",
+      "federalLabels": {
+        "26714": "VEGAS MON'ARC"
+      }
     },
     {
       "start": "2027-02-07",
@@ -556,7 +609,10 @@
       "type": "Trophée des mixtes",
       "targets": "14",
       "review": false,
-      "ffta": "29194"
+      "ffta": "29194",
+      "federalLabels": {
+        "29194": "TROPHEE DEPARTEMENTAL DES MIXTES 83"
+      }
     },
     {
       "start": "2027-02-13",
@@ -571,7 +627,10 @@
       "type": "Finales Individuelles",
       "targets": "14",
       "review": false,
-      "ffta": "26715"
+      "ffta": "26715",
+      "federalLabels": {
+        "26715": "CHAMPIONNAT REGIONAL SALLE JEUNES"
+      }
     },
     {
       "start": "2027-02-20",
@@ -586,7 +645,10 @@
       "type": "Rencontre débutants",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "26178",
+      "federalLabels": {
+        "26178": "SPÉCIAL DÉBUTANTS"
+      }
     },
     {
       "start": "2027-02-20",
@@ -601,7 +663,8 @@
       "type": "2X18M",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-03-07",
@@ -616,7 +679,10 @@
       "type": "Trophée des mixtes",
       "targets": "",
       "review": false,
-      "ffta": "25515"
+      "ffta": "25515",
+      "federalLabels": {
+        "25515": "DOUBLE MIXTE BARCELONNETTE"
+      }
     },
     {
       "start": "2027-03-07",
@@ -631,7 +697,10 @@
       "type": "CD 13 - 12 C + 12 I",
       "targets": "",
       "review": false,
-      "ffta": "26717"
+      "ffta": "26717",
+      "federalLabels": {
+        "26717": "CAMPAGNE ADV GARDANNE 2027"
+      }
     },
     {
       "start": "2027-03-13",
@@ -646,7 +715,10 @@
       "type": "21 CIBLES",
       "targets": "",
       "review": false,
-      "ffta": "26718"
+      "ffta": "26718",
+      "federalLabels": {
+        "26718": "NATURE 2027"
+      }
     },
     {
       "start": "2027-03-13",
@@ -661,7 +733,10 @@
       "type": "Rencontre débutants",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "25903",
+      "federalLabels": {
+        "25903": "RASSEMBLEMENTS DEBUTANTS"
+      }
     },
     {
       "start": "2027-03-20",
@@ -675,8 +750,18 @@
       "title": "TOURNOI DEPARTEMENTAL POUSSIN",
       "type": "Tournoi U11 ou U11-U13",
       "targets": "",
-      "review": false,
-      "ffta": ""
+      "review": true,
+      "ffta": "",
+      "choices": [
+        "25649",
+        "28327",
+        "28445"
+      ],
+      "federalLabels": {
+        "25649": "TOURNOI DEPARTEMENTAL POUSSIN",
+        "28327": "TOURNOI DEPARTEMENTAL POUSSIN",
+        "28445": "RENCONTRE TREMPLIN U11-U13"
+      }
     },
     {
       "start": "2027-03-20",
@@ -691,7 +776,10 @@
       "type": "Rencontre débutants",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "25841",
+      "federalLabels": {
+        "25841": "CHALENGE JULIEN-SAUGNAC"
+      }
     },
     {
       "start": "2027-03-21",
@@ -706,7 +794,10 @@
       "type": "CD 04 - 12C + 12I",
       "targets": "",
       "review": false,
-      "ffta": "26719"
+      "ffta": "26719",
+      "federalLabels": {
+        "26719": "TIR CAMPAGNE A L'ESCALE"
+      }
     },
     {
       "start": "2027-03-21",
@@ -737,7 +828,10 @@
       "type": "CD 84 - 12C + 12I",
       "targets": "",
       "review": false,
-      "ffta": "28098"
+      "ffta": "28098",
+      "federalLabels": {
+        "28098": "CONCOURS CAMPAGNE DE LA TOUR D'AIGUES"
+      }
     },
     {
       "start": "2027-04-24",
@@ -752,7 +846,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-05-01",
@@ -767,7 +862,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-05-08",
@@ -782,7 +878,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-05-16",
@@ -797,7 +894,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-05-29",
@@ -812,7 +910,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-06-05",
@@ -827,7 +926,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-06-06",
@@ -842,7 +942,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-06-19",
@@ -857,7 +958,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-07-03",
@@ -872,7 +974,8 @@
       "type": "",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "",
+      "federalLabels": {}
     },
     {
       "start": "2027-06-05",
@@ -887,7 +990,10 @@
       "type": "Rencontre débutants",
       "targets": "",
       "review": false,
-      "ffta": ""
+      "ffta": "26004",
+      "federalLabels": {
+        "26004": "MARCHE ARCHERY DE LA TOUR D'AIGUES"
+      }
     },
     {
       "start": "2026-09-06",
