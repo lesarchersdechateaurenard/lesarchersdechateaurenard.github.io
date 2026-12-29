@@ -21,7 +21,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/02/18m-mouans-sartoux-2597523",
       "ffta": "27972",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "27972": "TIR À 18M DE JANVIER"
+      }
     },
     {
       "city": "Vedène",
@@ -32,7 +35,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/02/18m-vedene-2583229",
       "ffta": "26690",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26690": "SALLE JANVIER VEDENE"
+      }
     },
     {
       "city": "Miramas",
@@ -43,7 +49,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/09/18m-miramas-2597653",
       "ffta": "26695",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26695": "CONCOURS SALLE 18M"
+      }
     },
     {
       "city": "Cavaillon",
@@ -54,7 +63,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/09/18m-cavaillon-2597521",
       "ffta": "26692",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26692": "CONCOURS SALLE - CAVAILLON"
+      }
     },
     {
       "city": "Le Muy",
@@ -65,7 +77,10 @@
       "title": "Adultes",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/09/18m-le-muy-cd83-adultes-2591716",
       "ffta": "26697",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26697": "CONCOURS SELECTIF 2X18M - CHAMPIONNAT DU VAR"
+      }
     },
     {
       "city": "Saint-Raphaël",
@@ -76,7 +91,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/18m-saint-raphael-2601493",
       "ffta": "26699",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26699": "TIR 18M 2027"
+      }
     },
     {
       "city": "Marseille",
@@ -87,7 +105,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/18m-marseille-2597777",
       "ffta": "26702",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26702": "TIR DE L'ÉPIPHANIE"
+      }
     },
     {
       "city": "Manosque",
@@ -98,7 +119,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/18m-manosque-2597744",
       "ffta": "26700",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26700": "2X18M MANOSQUE"
+      }
     },
     {
       "city": "Manosque",
@@ -109,7 +133,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/debutants-manosque-2597742",
       "ffta": "28093",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "28093": "CONCOURS JEUNES ET DÉBUTANTS"
+      }
     },
     {
       "city": "Sanary-sur-Mer",
@@ -120,7 +147,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/23/18m-sanary-2601491",
       "ffta": "26708",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26708": "SALLE SANARY"
+      }
     },
     {
       "city": "Istres",
@@ -131,7 +161,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/23/18m-istres-2591717",
       "ffta": "26704",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26704": "2 X 18M - ISTRES"
+      }
     },
     {
       "city": "Brignoles",
@@ -142,7 +175,10 @@
       "title": "Jeunes",
       "link": "https://www.tirarcpaca.fr/evenements/2027/01/30/18m-brignoles-cd83-jeunes-2591720",
       "ffta": "26712",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26712": "CHAMPIONNAT DÉPARTEMENTAL 83 JEUNES TIR À18M"
+      }
     },
     {
       "city": "Le Muy",
@@ -153,7 +189,10 @@
       "title": "Trophée des mixtes",
       "link": "https://www.tirarcpaca.fr/evenements/2027/02/07/trophee-des-mixte-cd83-le-muy-2601492",
       "ffta": "29194",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "29194": "TROPHEE DEPARTEMENTAL DES MIXTES 83"
+      }
     },
     {
       "city": "Monteux",
@@ -164,7 +203,10 @@
       "title": "Vegas",
       "link": "https://www.tirarcpaca.fr/evenements/2027/02/07/18m-vegas-monteux-2597757",
       "ffta": "26714",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26714": "VEGAS MON'ARC"
+      }
     },
     {
       "city": "Avignon",
@@ -175,7 +217,10 @@
       "title": "",
       "link": "https://www.tirarcpaca.fr/evenements/2027/02/13/debutants-avignon-2597761",
       "ffta": "26016",
-      "review": false
+      "review": false,
+      "federalLabels": {
+        "26016": "CONCOURS SALLE DEBUTANTS + HANDISPORT & ADAPTE"
+      }
     },
     {
       "city": "Avignon",
@@ -198,7 +243,10 @@
       "title": "",
       "sport": 103,
       "id": "26690",
-      "ffta": "26690"
+      "ffta": "26690",
+      "federalLabels": {
+        "26690": "SALLE JANVIER VEDENE"
+      }
     },
     {
       "start": "2027-01-02",
@@ -208,7 +256,10 @@
       "title": "",
       "sport": 118,
       "id": "26691",
-      "ffta": "26691"
+      "ffta": "26691",
+      "federalLabels": {
+        "26691": "SALLE JANVIER VEDENE"
+      }
     },
     {
       "start": "2027-01-02",
@@ -218,7 +269,10 @@
       "title": "",
       "sport": 103,
       "id": "27972",
-      "ffta": "27972"
+      "ffta": "27972",
+      "federalLabels": {
+        "27972": "TIR À 18M DE JANVIER"
+      }
     },
     {
       "start": "2027-01-09",
@@ -228,7 +282,10 @@
       "title": "",
       "sport": 103,
       "id": "26692",
-      "ffta": "26692"
+      "ffta": "26692",
+      "federalLabels": {
+        "26692": "CONCOURS SALLE - CAVAILLON"
+      }
     },
     {
       "start": "2027-01-09",
@@ -238,7 +295,10 @@
       "title": "Jeunes",
       "sport": 408,
       "id": "27913",
-      "ffta": "27913"
+      "ffta": "27913",
+      "federalLabels": {
+        "27913": "SPECIAL JEUNES EN SALLE"
+      }
     },
     {
       "start": "2027-01-09",
@@ -248,7 +308,10 @@
       "title": "",
       "sport": 103,
       "id": "26695",
-      "ffta": "26695"
+      "ffta": "26695",
+      "federalLabels": {
+        "26695": "CONCOURS SALLE 18M"
+      }
     },
     {
       "start": "2027-01-09",
@@ -258,7 +321,10 @@
       "title": "",
       "sport": 103,
       "id": "26697",
-      "ffta": "26697"
+      "ffta": "26697",
+      "federalLabels": {
+        "26697": "CONCOURS SELECTIF 2X18M - CHAMPIONNAT DU VAR"
+      }
     },
     {
       "start": "2027-01-16",
@@ -268,7 +334,10 @@
       "title": "",
       "sport": 103,
       "id": "26700",
-      "ffta": "26700"
+      "ffta": "26700",
+      "federalLabels": {
+        "26700": "2X18M MANOSQUE"
+      }
     },
     {
       "start": "2027-01-16",
@@ -278,7 +347,10 @@
       "title": "",
       "sport": 103,
       "id": "26702",
-      "ffta": "26702"
+      "ffta": "26702",
+      "federalLabels": {
+        "26702": "TIR DE L'ÉPIPHANIE"
+      }
     },
     {
       "start": "2027-01-23",
@@ -288,7 +360,10 @@
       "title": "",
       "sport": 103,
       "id": "26704",
-      "ffta": "26704"
+      "ffta": "26704",
+      "federalLabels": {
+        "26704": "2 X 18M - ISTRES"
+      }
     },
     {
       "start": "2027-01-30",
@@ -298,7 +373,10 @@
       "title": "",
       "sport": 103,
       "id": "26711",
-      "ffta": "26711"
+      "ffta": "26711",
+      "federalLabels": {
+        "26711": "CHAMPIONNAT DEPARTEMENTAL 13"
+      }
     }
   ],
   "updated": "2026-12-29",
@@ -336,7 +414,7 @@
       "review": false,
       "ffta": "27972",
       "federalLabels": {
-        "27972": "TIR"
+        "27972": "TIR À 18M DE JANVIER"
       }
     },
     {
@@ -814,7 +892,10 @@
       "targets": "",
       "review": false,
       "ffta": "25650",
-      "fixed": "25650"
+      "fixed": "25650",
+      "federalLabels": {
+        "25650": "TROPHÉS DES MIXTES"
+      }
     },
     {
       "start": "2027-04-04",
