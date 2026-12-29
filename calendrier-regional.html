@@ -212,6 +212,19 @@ function merge(d){
  if(prev){prev.link||=e.link;prev.ffta||=e.ffta}
  else result.push({...e})
  }
+ // Rapprocher à chaque lecture, même après remplacement du flux PACA.
+ const cityKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').replace(/\bST\b/g,'SAINT').trim().replace(/^SANARY SUR MER$/,'SANARY')
+ for(const e of d.excel||[]){
+  const matches=result.filter(x=>cityKey(x.city)===cityKey(e.city)&&x.start<=e.end&&x.end>=e.start&&
+   (x.sport===e.sport||[111,112].includes(e.sport)||[111,112].includes(x.sport)))
+  if(!matches.length)result.push({...e})
+  else if(matches.length===1){
+   const x=matches[0]
+   if(x.start===e.start&&x.end===e.end&&x.sport===e.sport){
+    for(const k of ['club','approval','targets','type','title','discipline','dep'])x[k]||=e[k]
+   }
+  }
+ }
  return result.sort((a,b)=>a.start.localeCompare(b.start)||a.city.localeCompare(b.city,'fr'))
 }
 function cards(a,b){
@@ -231,7 +244,8 @@ function cards(a,b){
  const body=add(card,'div','')
  add(body,'h3',e.city+(e.dep?' ('+pad(e.dep)+')':''))
  if(e.start!==e.end)add(body,'small','Jusqu’au '+end.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))
- add(body,'p',[disciplines[e.sport],e.title].filter(Boolean).join(' · '))
+ add(body,'p',[e.discipline||disciplines[e.sport],e.title].filter(Boolean).join(' · '))
+ if(e.club)add(body,'small',[e.club,e.approval&&'Agrément '+e.approval,e.type,e.targets&&e.targets+' cibles'].filter(Boolean).join(' · '))
  const links=add(card,'div','')
  function link(label,url){const n=add(links,'a',label);n.target='_blank';n.rel='noopener noreferrer';n.href=url}
  if(/^\d+$/.test(e.ffta))link('Fiche FFTA ↗','https://www.ffta.fr/epreuve/'+e.ffta)
