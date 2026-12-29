@@ -1,0 +1,305 @@
+{
+  "manual": [],
+  "auto": [
+    {
+      "city": "Mouans-Sartoux",
+      "dep": 6,
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "sport": 407,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/02/debutants-mouans-sartoux-2597738",
+      "ffta": "",
+      "review": false
+    },
+    {
+      "city": "Mouans-Sartoux",
+      "dep": 6,
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/02/18m-mouans-sartoux-2597523",
+      "ffta": "27972",
+      "review": false
+    },
+    {
+      "city": "Vedène",
+      "dep": 84,
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/02/18m-vedene-2583229",
+      "ffta": "26690",
+      "review": false
+    },
+    {
+      "city": "Miramas",
+      "dep": 13,
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/09/18m-miramas-2597653",
+      "ffta": "26695",
+      "review": false
+    },
+    {
+      "city": "Cavaillon",
+      "dep": 84,
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/09/18m-cavaillon-2597521",
+      "ffta": "26692",
+      "review": false
+    },
+    {
+      "city": "Le Muy",
+      "dep": 83,
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "sport": 103,
+      "title": "Adultes",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/09/18m-le-muy-cd83-adultes-2591716",
+      "ffta": "26697",
+      "review": false
+    },
+    {
+      "city": "Saint-Raphaël",
+      "dep": 83,
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/18m-saint-raphael-2601493",
+      "ffta": "26699",
+      "review": false
+    },
+    {
+      "city": "Marseille",
+      "dep": 13,
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/18m-marseille-2597777",
+      "ffta": "26702",
+      "review": false
+    },
+    {
+      "city": "Manosque",
+      "dep": 4,
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/18m-manosque-2597744",
+      "ffta": "26700",
+      "review": false
+    },
+    {
+      "city": "Manosque",
+      "dep": 4,
+      "start": "2027-01-16",
+      "end": "2027-01-16",
+      "sport": 407,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/16/debutants-manosque-2597742",
+      "ffta": "28093",
+      "review": false
+    },
+    {
+      "city": "Sanary-sur-Mer",
+      "dep": 83,
+      "start": "2027-01-23",
+      "end": "2027-01-24",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/23/18m-sanary-2601491",
+      "ffta": "26708",
+      "review": false
+    },
+    {
+      "city": "Istres",
+      "dep": 13,
+      "start": "2027-01-23",
+      "end": "2027-01-24",
+      "sport": 103,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/23/18m-istres-2591717",
+      "ffta": "26704",
+      "review": false
+    },
+    {
+      "city": "Brignoles",
+      "dep": 83,
+      "start": "2027-01-30",
+      "end": "2027-01-30",
+      "sport": 103,
+      "title": "Jeunes",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/01/30/18m-brignoles-cd83-jeunes-2591720",
+      "ffta": "26712",
+      "review": false
+    },
+    {
+      "city": "Le Muy",
+      "dep": 83,
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "sport": 112,
+      "title": "Trophée des mixtes",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/02/07/trophee-des-mixte-cd83-le-muy-2601492",
+      "ffta": "29194",
+      "review": false
+    },
+    {
+      "city": "Monteux",
+      "dep": 84,
+      "start": "2027-02-07",
+      "end": "2027-02-07",
+      "sport": 103,
+      "title": "Vegas",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/02/07/18m-vegas-monteux-2597757",
+      "ffta": "26714",
+      "review": false
+    },
+    {
+      "city": "Avignon",
+      "dep": 84,
+      "start": "2027-02-13",
+      "end": "2027-02-13",
+      "sport": 407,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/02/13/debutants-avignon-2597761",
+      "ffta": "26016",
+      "review": false
+    },
+    {
+      "city": "Avignon",
+      "dep": 84,
+      "start": "2027-02-14",
+      "end": "2027-02-14",
+      "sport": 110,
+      "title": "",
+      "link": "https://www.tirarcpaca.fr/evenements/2027/02/14/beursault-salle-avignon-2578670",
+      "ffta": "",
+      "review": false
+    }
+  ],
+  "picks": [
+    {
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "dep": 84,
+      "city": "Vedène",
+      "title": "",
+      "sport": 103,
+      "id": "26690",
+      "ffta": "26690"
+    },
+    {
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "dep": 84,
+      "city": "Vedène",
+      "title": "",
+      "sport": 118,
+      "id": "26691",
+      "ffta": "26691"
+    },
+    {
+      "start": "2027-01-02",
+      "end": "2027-01-03",
+      "dep": 6,
+      "city": "Mouans-Sartoux",
+      "title": "",
+      "sport": 103,
+      "id": "27972",
+      "ffta": "27972"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "dep": 84,
+      "city": "Cavaillon",
+      "title": "",
+      "sport": 103,
+      "id": "26692",
+      "ffta": "26692"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "dep": 84,
+      "city": "Cavaillon",
+      "title": "Jeunes",
+      "sport": 408,
+      "id": "27913",
+      "ffta": "27913"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "dep": 13,
+      "city": "Miramas",
+      "title": "",
+      "sport": 103,
+      "id": "26695",
+      "ffta": "26695"
+    },
+    {
+      "start": "2027-01-09",
+      "end": "2027-01-10",
+      "dep": 83,
+      "city": "Le Muy",
+      "title": "",
+      "sport": 103,
+      "id": "26697",
+      "ffta": "26697"
+    },
+    {
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "dep": 4,
+      "city": "Manosque",
+      "title": "",
+      "sport": 103,
+      "id": "26700",
+      "ffta": "26700"
+    },
+    {
+      "start": "2027-01-16",
+      "end": "2027-01-17",
+      "dep": 13,
+      "city": "Marseille",
+      "title": "",
+      "sport": 103,
+      "id": "26702",
+      "ffta": "26702"
+    },
+    {
+      "start": "2027-01-23",
+      "end": "2027-01-24",
+      "dep": 13,
+      "city": "Istres",
+      "title": "",
+      "sport": 103,
+      "id": "26704",
+      "ffta": "26704"
+    },
+    {
+      "start": "2027-01-30",
+      "end": "2027-01-31",
+      "dep": 13,
+      "city": "Saint-Martin-de-Crau",
+      "title": "",
+      "sport": 103,
+      "id": "26711",
+      "ffta": "26711"
+    }
+  ],
+  "updated": null
+}
