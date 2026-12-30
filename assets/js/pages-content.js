@@ -135,6 +135,64 @@
   function setText(node, value) {
     if (node && typeof value === "string") node.textContent = value;
   }
+  function renderClub(main,page,preview=false){
+    const wrapper=el('div','club-profile')
+    const sections=array(page.sections)
+    const find=type=>sections.find(s=>s.type===type)||{}
+    const order=['presentation','gallery','history','disciplines']
+    const keys=[...new Set([...(page.layout||'').split(',').filter(k=>order.includes(k)),...order])]
+    const head=el('h1','page-title',page.title)
+    for(const key of keys){
+      const section=find(key)
+      if(section.hidden)continue
+      const box=el('section','profile-'+key)
+      if(key==='presentation'){
+        const text=el('div','profile-copy')
+        text.append(el('div','profile-kicker',section.heading||'Les Archers de Châteaurenard'),markdown(page.lead))
+        for(const extra of sections.filter(s=>!order.includes(s.type)&&s.type!=='cards'&&!s.hidden))renderSection(text,extra)
+        const logo=el('img','profile-logo')
+        logo.src='assets/img/logo-club.ico';logo.alt=''
+        box.append(text,logo)
+      }
+      if(key==='gallery'){
+        for(const g of sections.filter(s=>s.type==='gallery')){
+          for(const pic of array(g.photos)){
+            if(!pic.image)continue
+            const figure=el('figure')
+            const img=el('img')
+            if(preview&&/^data:image\/jpeg;base64,/.test(pic.image))img.src=pic.image
+            else if(asset(pic.image))img.src=asset(pic.image)
+            else continue
+            img.alt=pic.caption||''
+            img.style.objectPosition='50% '+(Number.isFinite(section.focus)?section.focus:50)+'%'
+            if(section.fit==='contain')img.style.objectFit='contain'
+            figure.append(img)
+            if(pic.caption)figure.append(el('figcaption','',pic.caption))
+            box.append(figure)
+          }
+        }
+      }
+      if(key==='history'&&section.body?.trim()){
+        box.append(el('h2','',section.heading||'Histoire du club'),markdown(section.body))
+      }
+      if(key==='disciplines'&&section.body?.trim()){
+        const ul=el('ul')
+        for(const name of section.body.split('\n').map(s=>s.trim()).filter(Boolean))ul.append(el('li','',name))
+        box.append(el('h2','',section.heading||'Disciplines pratiquées'),ul)
+      }
+      if(box.children.length)wrapper.append(box)
+    }
+    const links=el('div','profile-links')
+    for(const c of array(find('cards').cards)){
+      const a=el('a')
+      const url=safeUrl(c.link_url)
+      if(url)a.href=url
+      a.append(el('h2','',c.title),markdown(c.text),el('span','',c.link_label+' →'))
+      links.append(a)
+    }
+    if(links.children.length)wrapper.append(links)
+    main.replaceChildren(head,wrapper)
+  }
   async function init() {
     try {
       const response = await fetch("content/pages.json", {cache: "no-store"});
@@ -146,6 +204,7 @@
         || (location.pathname.endsWith("/") ? array(data.pages).find(p => p.slug === "index.html") : null);
       const main = document.querySelector("main");
       if (!page || !main) return;
+      if (slug==='club.html') return renderClub(main,page);
       const sections = array(page.sections);
       const isHome = page.slug === "index.html";
       const isSpecial = ["mandats.html", "departs.html", "resultats.html", "inscriptions.html"].includes(page.slug);

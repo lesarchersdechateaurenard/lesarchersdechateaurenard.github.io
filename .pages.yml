@@ -348,6 +348,9 @@ content:
           - name: newsLink
             label: Libellé du lien vers les actualités
             type: string
+          - name: layout
+            label: Ordre des rubriques de présentation
+            type: string
           - name: mode
             label: Mode de la page (ne pas modifier)
             type: string
@@ -383,6 +386,12 @@ content:
               - name: hidden
                 label: Masquer le raccourci
                 type: boolean
+              - name: focus
+                label: Position verticale de la photo
+                type: number
+              - name: fit
+                label: Ajustement de la photo
+                type: string
               - name: col1_label
                 label: Titre colonne 1
                 type: string
