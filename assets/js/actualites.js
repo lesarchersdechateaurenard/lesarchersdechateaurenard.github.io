@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     articles.slice().sort((a,b) => String(b.date || "").localeCompare(String(a.date || ""))).forEach(article => {
       const card = document.createElement("article");
       card.className = "card";
+      card.id = "article-" + data.actualites.indexOf(article);
       if (article.image) {
         const image = document.createElement("img");
         image.src = assetUrl(article.image);
@@ -63,6 +64,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         card.appendChild(body);
       }
       target.appendChild(card);
+      if(location.hash==="#"+card.id)card.scrollIntoView();
     });
 
     }

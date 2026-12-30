@@ -321,6 +321,33 @@ content:
           - name: lead
             label: Texte d’introduction
             type: text
+          - name: banner
+            label: Bandeau de l’accueil
+            type: object
+            fields:
+              - name: image
+                label: Photographie
+                type: image
+                options:
+                  media: images
+          - name: opacity
+            label: Opacité du voile en pourcentage
+            type: number
+            options:
+              min: 0
+              max: 100
+          - name: recentCount
+            label: Nombre de publications secondaires
+            type: number
+            options:
+              min: 0
+              max: 6
+          - name: newsHeading
+            label: Titre des actualités
+            type: string
+          - name: newsLink
+            label: Libellé du lien vers les actualités
+            type: string
           - name: mode
             label: Mode de la page (ne pas modifier)
             type: string
@@ -353,6 +380,9 @@ content:
               - name: url
                 label: Lien du bouton
                 type: string
+              - name: hidden
+                label: Masquer le raccourci
+                type: boolean
               - name: col1_label
                 label: Titre colonne 1
                 type: string
@@ -383,6 +413,9 @@ content:
                   - name: link_label
                     label: Texte du lien
                     type: string
+                  - name: hidden
+                    label: Masquer le raccourci
+                    type: boolean
                   - name: link_url
                     label: Adresse du lien
                     type: string
