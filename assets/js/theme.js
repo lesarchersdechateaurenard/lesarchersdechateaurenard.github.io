@@ -1,6 +1,6 @@
 (function () {
   const defaults = {
-    navy: "#0b2348", orange: "#f58216", bg: "#f5f7fa",
+    navy: "#1b1c1d", orange: "#f58216", bg: "#ffb66d",
     brandSize: 52, menuSize: 14, contentWidth: 1160,
     headerHeight: 82, radius: 12, logo: ""
   };

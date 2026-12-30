@@ -10,11 +10,21 @@
       "url": "club.html",
       "children": [
         {
-          "label": "Présentation",
+          "label": "Présentation du club",
           "url": "club.html"
         },
         {
-          "label": "Les dirigeants",
+          "label": "Actualités",
+          "url": "actualites.html",
+          "children": [
+            {
+              "label": "Archives",
+              "url": "archives.html"
+            }
+          ]
+        },
+        {
+          "label": "Dirigeants",
           "url": "dirigeants.html"
         },
         {
@@ -24,6 +34,10 @@
         {
           "label": "Adhésions",
           "url": "adhesions.html"
+        },
+        {
+          "label": "Règlements",
+          "url": "reglements.html"
         }
       ]
     },
@@ -36,7 +50,7 @@
           "url": "concours.html"
         },
         {
-          "label": "Calendrier régional",
+          "label": "Calendrier des concours",
           "url": "calendrier-regional.html"
         },
         {

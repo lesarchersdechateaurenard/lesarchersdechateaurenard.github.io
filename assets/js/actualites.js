@@ -15,7 +15,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch("content/actualites.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Actualités indisponibles");
     const data = await response.json();
-    const articles = Array.isArray(data.actualites) ? data.actualites : [];
+    const published = (Array.isArray(data.actualites) ? data.actualites : []).filter(article =>
+      (!article.status || article.status === "published") && article.published !== false &&
+      (!document.querySelector(".hero") || article.home !== false));
+    const year = document.getElementById("archive-year");
+    if (year) {
+      const years = [...new Set(published.map(a => a.date?.slice(0,4)).filter(Boolean))].sort().reverse();
+      for (const y of years) year.add(new Option(y,y));
+      year.onchange = show;
+    }
+    function show(){
+    const articles = year?.value ? published.filter(a => a.date?.startsWith(year.value+"-")) : published;
     target.replaceChildren();
     if (!articles.length) {
       const empty = document.createElement("p");
@@ -55,6 +65,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       target.appendChild(card);
     });
 
+    }
+    show();
+    if (!document.querySelector(".hero")) return;
     const events = Array.isArray(data.evenements) ? data.evenements.slice() : [];
     const today = new Date().toISOString().slice(0, 10);
     const upcoming = events.filter(event => !event.date || event.date >= today)

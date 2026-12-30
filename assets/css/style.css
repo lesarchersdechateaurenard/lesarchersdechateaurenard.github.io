@@ -1,18 +1,18 @@
 
 /* =========================================================
    LES ARCHERS DE CHÂTEAURENARD
-   Identité visuelle : bleu marine et orange
+   Identité visuelle : anthracite et orange
    Feuille de style commune à toutes les pages
    ========================================================= */
 
 :root {
-  --navy: #0b2348;
+  --navy: #1b1c1d;
   --navy-dark: var(--navy);
   --navy-soft: var(--navy);
   --orange: #f58216;
   --orange-light: #ff9a2f;
-  --bg: #f5f7fa;
-  --ink: #17243a;
+  --bg: #ffb66d;
+  --ink: var(--navy);
   --muted: #64748b;
   --line: #dce3eb;
   --white: #fff;
@@ -46,147 +46,42 @@ body {
   margin: 0 auto;
 }
 
-/* En-tête commun */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--white);
-  border-bottom: 4px solid var(--orange);
-  box-shadow: 0 3px 14px rgba(7, 26, 54, .08);
+.site-header{position:sticky;top:0;z-index:90;background:var(--navy);color:white;border-bottom:3px solid var(--orange);box-shadow:var(--shadow)}
+.site-header .head,.site-header .brand,.nav-line,.main-menu{display:flex;align-items:center}
+.site-header .head{justify-content:space-between;gap:12px;min-height:var(--header-height);padding:5px 0}
+.site-header a{color:white;text-decoration:none}
+.site-header .brand{gap:12px;flex:none;font-weight:800;line-height:1.13;font-size:1.19rem;letter-spacing:-.02em}
+.brand-name span{display:block;color:var(--orange-light);font-size:.87em;margin-top:3px}
+.site-header .club-logo{height:min(var(--brand-size),calc(var(--header-height) - 10px));aspect-ratio:1;object-fit:contain;background:white;border-radius:50%;border:2px solid var(--orange)}
+.site-header ul{margin:0;padding:0;list-style:none}
+.main-menu{gap:4px}
+.site-header li{position:relative}
+.nav-line{border-radius:8px;overflow:hidden}
+.nav-line>a{flex:1;padding:10px 12px;font:650 var(--menu-size)/1.35 "Segoe UI",sans-serif;white-space:nowrap}
+.site-header button{display:grid;place-items:center;min-height:44px;width:44px;padding:0;background:transparent;color:inherit;border:0;cursor:pointer}
+.site-header button::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-bottom:4px}
+.site-header button[aria-expanded=true]::after{transform:rotate(225deg);margin:5px 0 0}
+.nav-line.selected>a,.nav-line:hover>a,.nav-line:hover button{color:var(--orange-light)}
+.nav-line:hover,.nav-line:has([aria-expanded=true]){background:#ffffff18}
+.site-header :focus-visible{outline:2px solid var(--orange);outline-offset:-3px}
+.site-header .dropdown{display:none;position:absolute;top:100%;left:0;width:254px;padding:6px;border-radius:10px;background:var(--navy);box-shadow:0 10px 26px #0003;border-top:3px solid var(--orange);z-index:1}
+.site-header .dropdown.open{display:block}
+.dropdown .nav-line>a{white-space:normal;overflow-wrap:anywhere;font-size:min(16px,var(--menu-size))}
+.site-header .dropdown.reverse{left:auto;right:0}
+.site-header .dropdown .dropdown{top:0;left:100%}
+.site-header .dropdown .dropdown.reverse{left:auto;right:100%}
+.site-header .menu-toggle{display:none}
+.site-header .compact .menu-toggle{display:flex;justify-content:center;gap:10px;border:1px solid #ffffff50;width:85px;border-radius:8px;font-size:15px;font-weight:bold}
+.compact nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);max-height:calc(100dvh - var(--header-height) - 14px);overflow:auto;padding:6px 4% 12px;border-bottom:3px solid var(--orange)}
+.compact nav.open,.compact .main-menu{display:block}
+.site-header .compact .dropdown{position:static;width:auto;margin-left:12px;padding:0 0 0 4px;box-shadow:none;border:0;border-left:2px solid var(--orange);border-radius:0}
+.compact .nav-line>a{white-space:normal;overflow-wrap:anywhere;min-height:44px}
+@media(max-width:600px){
+.site-header .head{min-height:64px;gap:5px}
+.site-header .brand{font-size:clamp(14px,4vw,17px);gap:7px;flex-shrink:1}
+.site-header .club-logo{height:min(46px,var(--brand-size))}
+.site-header .menu-toggle{flex:none}
 }
-
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: var(--header-height);
-  padding: .65rem 0;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: .7rem;
-  flex: 0 0 auto;
-  color: var(--navy);
-  text-decoration: none;
-  font-weight: 900;
-  line-height: 1.12;
-  letter-spacing: -.02em;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: var(--brand-size);
-  height: var(--brand-size);
-  flex: 0 0 var(--brand-size);
-  border: 2px solid var(--orange);
-  border-radius: 50%;
-  background: #fff;
-  color: var(--navy);
-  font-size: 1.25rem;
-}
-
-.brand-name {
-  font-size: 1.05rem;
-}
-
-.brand img {
-  width: var(--brand-size);
-  height: var(--brand-size);
-  object-fit: contain;
-  border: 2px solid var(--orange);
-  border-radius: 50%;
-  background: #fff;
-}
-
-/* Navigation */
-nav {
-  display: block;
-}
-
-.main-menu {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: .2rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-nav li {
-  position: relative;
-}
-
-nav a {
-  display: block;
-  padding: .65rem .82rem;
-  border-radius: 7px;
-  color: var(--navy);
-  text-decoration: none;
-  font-size: var(--menu-size);
-  font-weight: 750;
-  white-space: nowrap;
-  transition: background .18s ease, color .18s ease;
-}
-
-nav a:hover,
-nav a.active {
-  background: #fff0e2;
-  color: #b94a0b;
-}
-
-.dropdown {
-  display: none;
-  position: absolute;
-  top: calc(100% + .35rem);
-  left: 0;
-  z-index: 60;
-  min-width: 215px;
-  padding: .4rem;
-  margin: 0;
-  list-style: none;
-  background: var(--navy);
-  border-top: 3px solid var(--orange);
-  border-radius: 0 0 9px 9px;
-  box-shadow: 0 12px 25px rgba(7, 26, 54, .2);
-}
-
-.has-dropdown:hover > .dropdown,
-.has-dropdown:focus-within > .dropdown,
-.has-dropdown.open > .dropdown {
-  display: block;
-}
-
-.dropdown a {
-  padding: .58rem .7rem;
-  color: #fff;
-  font-size: calc(var(--menu-size) - 1px);
-  font-weight: 600;
-  white-space: normal;
-}
-
-.dropdown a:hover,
-.dropdown a.active {
-  background: var(--orange);
-  color: var(--navy-dark);
-}
-
-.menu-toggle {
-  display: none;
-  padding: .42rem .68rem;
-  border: 1px solid var(--navy);
-  border-radius: 7px;
-  background: var(--navy);
-  color: #fff;
-  font-size: 1.25rem;
-  cursor: pointer;
-}
-
 /* Bandeau d'accueil */
 .hero {
   padding: 3.4rem 0;
@@ -478,44 +373,6 @@ footer a {
 
 /* Adaptation tablette et téléphone */
 @media (max-width: 900px) {
-  .head {
-    flex-wrap: wrap;
-    min-height: 70px;
-  }
-
-  .menu-toggle {
-    display: block;
-    margin-left: auto;
-  }
-
-  nav {
-    display: none;
-    width: 100%;
-  }
-
-  nav.open {
-    display: block;
-  }
-
-  .main-menu {
-    display: block;
-    padding: .25rem 0 .5rem;
-  }
-
-  nav a {
-    padding: .65rem .7rem;
-  }
-
-  .dropdown {
-    position: static;
-    min-width: 0;
-    margin: .15rem 0 .45rem .8rem;
-    border: 1px solid #ffffff24;
-    border-top: 3px solid var(--orange);
-    border-radius: 7px;
-    box-shadow: none;
-  }
-
   .portal {
     grid-template-columns: 1fr;
   }
@@ -532,17 +389,6 @@ footer a {
 
   .full {
     grid-column: auto;
-  }
-
-  .brand-name {
-    font-size: .92rem;
-  }
-
-  .brand-mark,
-  .brand img {
-    width: min(var(--brand-size), 39px);
-    height: min(var(--brand-size), 39px);
-    flex-basis: 39px;
   }
 
   .foot {

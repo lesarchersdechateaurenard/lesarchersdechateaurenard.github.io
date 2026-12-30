@@ -282,6 +282,18 @@ content:
                 label: Lien
                 type: string
 
+              - name: children
+                label: Troisième niveau
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: Nom affiché
+                    type: string
+                  - name: url
+                    label: Lien
+                    type: string
+
   - name: pages
     label: Pages du site
     type: file
