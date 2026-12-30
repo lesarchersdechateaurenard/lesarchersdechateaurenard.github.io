@@ -8,17 +8,17 @@
    Calendrier régional — Les Archers de Châteaurenard
   </title>
   <link href="assets/css/style.css" rel="stylesheet"/>
- <style>#agenda{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:20px auto 36px;color:#10294c;font:16px/1.45 system-ui}
+ <style>#agenda{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:20px auto 36px;color:var(--navy);font:16px/1.45 system-ui}
 #agenda *{box-sizing:border-box;min-width:0}
 #agenda>div{border:1px solid #d5deea;background:white;padding:clamp(12px,2.4vw,27px);border-radius:18px}
 #agenda .bar,#agenda .quick,#agenda .range{display:flex;align-items:center;justify-content:space-between;gap:7px}
 #agenda .bar{font-size:1.25rem;text-transform:capitalize}
 #agenda .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:20px 0}
 #agenda .days span{font-size:13px;font-weight:bold;padding:6px 0}
-#agenda button,#agenda select,#agenda input{border:1px solid #cad6e5;background:white;color:#10294c;font:inherit;border-radius:9px;padding:10px;width:100%}
+#agenda button,#agenda select,#agenda input{border:1px solid #cad6e5;background:white;color:var(--navy);font:inherit;border-radius:9px;padding:10px;width:100%}
 #agenda button{cursor:pointer;font-weight:600;width:auto}
 #agenda .days button{padding:10px 0;border-color:transparent}
-#agenda .days button[aria-pressed=true]{background:#dcecff;color:#14396d}
+#agenda .days button[aria-pressed=true]{background:#dcecff;color:var(--navy)}
 #agenda .days button[aria-current=date]{border:2px solid #e86c09}
 #agenda button:hover,#agenda .days button:hover{background:#ffdfb6}
 #agenda .bar button{padding:3px 15px;font-size:26px}
@@ -27,28 +27,28 @@
 #agenda label{display:block;font-weight:650;margin-bottom:12px;flex:1}
 #agenda select,#agenda input{margin-top:4px;font-weight:400}
 #agenda p{color:#425876;font-size:14px}
-#agenda #go{display:block;padding:15px;background:#ff912b;color:#102342;text-align:center;border-radius:10px;font-weight:bold;text-decoration:none}
+#agenda #go{display:block;padding:15px;background:var(--orange);color:var(--navy);text-align:center;border-radius:10px;font-weight:bold;text-decoration:none}
 #agenda #go[hidden]{display:none}
 @media(max-width:780px){#agenda{grid-template-columns:1fr}#agenda .days{gap:2px}}#agenda .days .marked{position:relative;font-weight:800}#agenda .marked:after{content:"";position:absolute;bottom:2px;left:calc(50% - 4px);border-radius:50%;background:#c94400;width:8px;height:8px}
 #agenda .marked.filtered:after{background:transparent;box-sizing:border-box;border:2px solid #c94400}
 #agenda .marked:after{box-shadow:0 0 0 1px white}
-#filterNotice{margin:12px 0;padding:12px;border-left:4px solid #ff932d;background:#eef4fa;color:#10294c;border-radius:8px}
-#filterNotice button{display:block;margin-top:8px;background:#112c50;color:white;border:0;border-radius:10px;padding:12px;font:inherit;cursor:pointer}
+#filterNotice{margin:12px 0;padding:12px;border-left:4px solid var(--orange);background:#eef4fa;color:var(--navy);border-radius:8px}
+#filterNotice button{display:block;margin-top:8px;background:var(--navy);color:white;border:0;border-radius:10px;padding:12px;font:inherit;cursor:pointer}
 #agenda:not(.open){display:none}
-#switch,#pacaShow{font:inherit;font-weight:650;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:#ff932d;color:#10294c}
-#pacaShow{background:#112c50;color:white;font-size:15px}
+#switch,#pacaShow{font:inherit;font-weight:650;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--orange);color:var(--navy)}
+#pacaShow{background:var(--navy);color:white;font-size:15px}
 #paca{margin:24px 0 42px;scroll-margin-top:100px}
 #paca .heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #selection{margin:20px 0;display:grid;gap:14px}
-#selection article{background:#fff;color:#10294c;border:1px solid #d5deea;box-shadow:0 4px 14px #10294c09;border-radius:16px;display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:20px;padding:16px;font:16px/1.45 system-ui}
-#selection article>div:first-child{background:#112c50;color:white;border-radius:12px;padding:10px 4px;text-align:center;border-top:4px solid #ff932d;text-transform:capitalize}
+#selection article{background:#fff;color:var(--navy);border:1px solid #d5deea;box-shadow:0 4px 14px #10294c09;border-radius:16px;display:grid;grid-template-columns:104px 1fr auto;align-items:center;gap:20px;padding:16px;font:16px/1.45 system-ui}
+#selection article>div:first-child{background:var(--navy);color:white;border-radius:12px;padding:10px 4px;text-align:center;border-top:4px solid var(--orange);text-transform:capitalize}
 #selection strong{display:block;font-size:30px;line-height:1.15}
 #selection h3{margin:0;color:inherit;overflow-wrap:anywhere;font-size:1.24rem}
 #selection strong.place{display:block;font-size:16px;line-height:1.4;margin:4px 0;overflow-wrap:anywhere}
 #selection article p{margin:6px 0;color:#41546a}
 #selection article>div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 #selection a{padding:11px 12px;color:#143760;background:#eef4fa;border-radius:9px;font-weight:650;text-decoration:none}
-#selection a[href*="ffta.fr"]{background:#ff932d;color:#10294c}
+#selection a[href*="ffta.fr"]{background:var(--orange);color:var(--navy)}
 #selection a:hover{text-decoration:underline}
 #selection small{font-size:14px}
 @media(max-width:740px){#selection article{grid-template-columns:82px minmax(0,1fr);gap:12px;padding:12px}#selection article>div:last-child{grid-column:1/-1;justify-content:space-around}#selection a{text-align:center;flex:1;font-size:14px;padding:12px 5px}}

@@ -1,3 +1,4 @@
+@import url("sport.css");
 
 /* =========================================================
    LES ARCHERS DE CHÂTEAURENARD
@@ -400,3 +401,41 @@ footer a {
 /* Contenu enrichi depuis Pages CMS */
 .cms-text ul, .cms-text ol { padding-left: 1.4rem; }
 .cms-text img { max-width: 100%; height: auto; }
+
+body{background:var(--surface)}
+.site-header{box-shadow:none;border-bottom:1px solid #ffffff20}
+.site-header .club-logo{border:0;height:min(56px,var(--brand-size))}
+.site-header .head{max-width:1160px}
+.site-header .dropdown,.compact nav{color:var(--navy);background:white;box-shadow:0 12px 30px #27190829;border:1px solid #0001;border-radius:14px;padding:8px}
+.site-header .dropdown{width:274px;top:calc(100% + 9px)}
+.site-header .dropdown a,.compact nav a{color:var(--navy);font-weight:550}
+.site-header .dropdown .nav-line:hover,.site-header .dropdown .nav-line:has([aria-expanded=true]),.compact .nav-line:has([aria-expanded=true]),.compact .nav-line:hover{background:#fff0e1}
+.site-header .dropdown button,.compact nav button{color:#ab4f00}
+.site-header .dropdown .nav-line:hover a,.compact nav .nav-line:hover a,.compact nav .selected>a{color:#9e4500}
+.site-header .dropdown .dropdown,.site-header .compact .dropdown{position:static;width:auto;box-shadow:none;margin:0 0 0 19px;border:none;border-left:2px solid #ffcca0;border-radius:0;padding:0 0 0 6px}
+.dropdown .dropdown a{font-size:15px}
+.compact nav{border-radius:0 0 16px 16px;padding:10px 4%}
+.compact .main-menu>li+li{border-top:1px solid #eee}
+.site-header .compact .menu-toggle{background:var(--orange);color:var(--navy);border:none}
+.head:not(.compact) .main-menu>li>.nav-line.selected{border-radius:0;box-shadow:inset 0 -2px var(--orange)}
+.site-footer{border:0}
+.site-header{background:#151617;border-color:#393939}
+.site-header .brand{font-style:italic;letter-spacing:-.04em}
+.site-header .club-logo{height:51px}
+.main-menu>li>.nav-line>a,.home-heading h2,#home h3,.club-cover h1{font-family:Sport,Impact,"Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-style:italic}
+.main-menu>li>.nav-line>a{font-size:19px;padding:12px 14px 6px}
+.head:not(.compact) .main-menu>li>.nav-line.selected{background:var(--orange);box-shadow:none;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
+.head:not(.compact) .main-menu>li>.nav-line.selected>a{color:#151617}
+.nav-line,.site-header .compact .menu-toggle{border-radius:4px}
+.site-header .dropdown,.compact nav{border-radius:0 0 8px 8px;border-top:4px solid var(--orange);padding:10px}
+.site-header .dropdown .nav-line{border-radius:0}
+.site-header .dropdown .nav-line:hover,.site-header .dropdown .nav-line:has([aria-expanded=true]),.compact .nav-line:has([aria-expanded=true]){background:#1b1c1d}
+.site-header .dropdown .nav-line:is(:hover,:has([aria-expanded=true])) a,.compact .nav-line:has([aria-expanded=true]) a{color:white}
+.site-header .dropdown button,.compact nav button{color:#ea7100}
+.site-header .dropdown>li+li{border-top:1px solid #eee}
+.site-header .dropdown .dropdown{border-color:var(--orange)}
+.site-footer{background:#131415}
+main h1.page-title{font:italic 800 clamp(1.9rem,4vw,2.7rem)/1.16 var(--sport)}
+.page-title:after{display:none}
+.site-header .main-menu>li>.nav-line>a{font-family:var(--sport);padding-block:9px}
+@media(max-width:600px){.site-header .brand .club-logo{height:44px}}
