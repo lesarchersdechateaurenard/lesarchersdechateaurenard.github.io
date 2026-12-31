@@ -49,7 +49,7 @@
     {
       "slug": "club.html",
       "title": "Le club",
-      "lead": "Découvrez le club, son fonctionnement et les informations pratiques.",
+      "lead": "Découvrez le club, son fonctionnement et les informations pratiques",
       "sections": [
         {
           "type": "cards",
@@ -73,6 +73,20 @@
               "link_url": "adhesions.html"
             }
           ]
+        },
+        {
+          "type": "presentation"
+        },
+        {
+          "type": "gallery",
+          "photos": []
+        },
+        {
+          "type": "history"
+        },
+        {
+          "type": "disciplines",
+          "body": "TIR A L’ARC 18 M\nTIR EXTERIEUR"
         }
       ]
     },
