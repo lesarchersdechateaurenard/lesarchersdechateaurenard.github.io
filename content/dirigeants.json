@@ -1,0 +1,203 @@
+{
+  "title": "Les dirigeants",
+  "lead": "Le bureau et les personnes qui font vivre le club.",
+  "groups": [
+    {
+      "id": "15048898-7803-4b28-95d7-07cd255efe6b",
+      "name": "Le bureau"
+    },
+    {
+      "id": "d5cf8258-04c4-4e72-bef5-83b21130b17b",
+      "name": "Le conseil d’administration"
+    },
+    {
+      "id": "0138c110-ac33-43be-992c-6c8879d581e9",
+      "name": "Entraîneurs, initiateurs et encadrants du club"
+    }
+  ],
+  "levels": [
+    {
+      "id": "202f4a38-9e5f-4b8f-9c08-2e99333630ba",
+      "name": "Présidence",
+      "group": "15048898-7803-4b28-95d7-07cd255efe6b"
+    },
+    {
+      "id": "8f24d805-e7b6-4fa9-940e-5d2f79357b1a",
+      "name": "Secrétariat et trésorerie",
+      "group": "15048898-7803-4b28-95d7-07cd255efe6b"
+    },
+    {
+      "id": "6d97ed50-72da-430b-83ad-18d248460a37",
+      "name": "Responsables sportifs",
+      "group": "15048898-7803-4b28-95d7-07cd255efe6b"
+    },
+    {
+      "id": "0e9fee21-92f1-4763-8dc6-c970301d2871",
+      "name": "Le conseil d’administration",
+      "group": "d5cf8258-04c4-4e72-bef5-83b21130b17b"
+    },
+    {
+      "id": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "name": "Entraîneurs, initiateurs et encadrants du club",
+      "group": "0138c110-ac33-43be-992c-6c8879d581e9"
+    }
+  ],
+  "people": [
+    {
+      "id": "f43853d7-013c-4572-8041-725fe282acc2",
+      "name": "LLORENS",
+      "first": "PHILIPPE",
+      "role": "Présidence",
+      "level": "202f4a38-9e5f-4b8f-9c08-2e99333630ba",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "6e664968-fbf8-484a-870f-be44a3e559e3",
+      "name": "LLORENS",
+      "first": "AURORE",
+      "role": "Secrétariat",
+      "level": "8f24d805-e7b6-4fa9-940e-5d2f79357b1a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "63680950-712f-49c4-ae97-c3212ae36fe5",
+      "name": "LLORENS",
+      "first": "Elodie",
+      "role": "Trésorerie",
+      "level": "8f24d805-e7b6-4fa9-940e-5d2f79357b1a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "58d7bdd5-a86e-4326-ae72-22a4c9460a90",
+      "name": "LLORENS",
+      "first": "PHILIPPE",
+      "role": "Responsables sportifs",
+      "level": "6d97ed50-72da-430b-83ad-18d248460a37",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "752e2b77-def3-4577-a1f8-ddf3cd9dad97",
+      "name": "REGIS",
+      "first": "Christian",
+      "role": "Responsables sportifs",
+      "level": "6d97ed50-72da-430b-83ad-18d248460a37",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "04ae10ca-ef80-47f5-860b-ce1d1b477b42",
+      "name": "VOGT",
+      "first": "ROMAIN",
+      "role": "Membre",
+      "level": "0e9fee21-92f1-4763-8dc6-c970301d2871",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "dd0c1368-b505-4b1f-aadd-6ef2f883d7ac",
+      "name": "PIERRON MICHAUD",
+      "first": "LOUIS",
+      "role": "Membre",
+      "level": "0e9fee21-92f1-4763-8dc6-c970301d2871",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "dd719c53-b456-48c4-bed3-92733eecc5bb",
+      "name": "GINOUX",
+      "first": "GILBERT",
+      "role": "Membre",
+      "level": "0e9fee21-92f1-4763-8dc6-c970301d2871",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "5c0eefaf-09b4-4eb7-8e9a-58cd72198e6c",
+      "name": "LLORENS",
+      "first": "PHILIPPE",
+      "role": "Entraîneur",
+      "level": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "dd1e54c6-c95f-4366-89d9-1b99398a9de5",
+      "name": "À venir",
+      "first": "",
+      "role": "Initiateur",
+      "level": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "c29d3334-fd60-40ce-95af-ad766afcd315",
+      "name": "VINCENZA LLORENS",
+      "first": "MAYLIS",
+      "role": "Encadrant",
+      "level": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "26c6d60d-03da-4fac-af3f-41d2cfff7a11",
+      "name": "VOGT",
+      "first": "ROMAIN",
+      "role": "Encadrant",
+      "level": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "e14817cd-24e3-4b44-a1b5-8831fefeb5c9",
+      "name": "REGIS",
+      "first": "CHRISTIAN",
+      "role": "Encadrant",
+      "level": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "234f00ab-28da-4540-a323-0800460983cc",
+      "name": "VINCENZA",
+      "first": "ROMAIN",
+      "role": "Encadrant",
+      "level": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    },
+    {
+      "id": "02890e71-805f-43b1-8ff9-a611a03449ae",
+      "name": "LLORENS",
+      "first": "CHRISTINE",
+      "role": "Encadrant",
+      "level": "2aca8652-9683-4dd2-8da5-81c07aceb67a",
+      "photo": "",
+      "created": "2026-12-31T19:19:43.274520+00:00",
+      "updated": "2026-12-31T19:19:43.274520+00:00"
+    }
+  ],
+  "style": {
+    "avatar": 76,
+    "width": 250,
+    "standard": "silhouette"
+  },
+  "release": "be0842ea-ca11-4131-b0b8-6f3e9d29172c"
+}
