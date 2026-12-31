@@ -194,6 +194,7 @@
     main.replaceChildren(head,wrapper)
   }
   async function init() {
+    if(document.getElementById("journal"))return;
     try {
       const response = await fetch("content/pages.json", {cache: "no-store"});
       if (!response.ok) return;

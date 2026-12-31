@@ -1,0 +1,31 @@
+.journal{overflow-wrap:anywhere;min-height:60vh}
+.jhead,.jfilters,.jmeta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.jhead{justify-content:space-between;margin-bottom:16px}
+.jhead h1.page-title{margin:0}
+.jback,.jmore,.jpdf{display:inline-block;color:var(--navy);font-weight:bold;text-decoration:none;border-bottom:3px solid var(--orange)}
+.jfilters{margin-bottom:20px}
+.jfilters>*{max-width:100%;min-width:0;min-height:46px;background:white;color:var(--navy);border:1px solid #ccc;border-radius:6px;padding:8px 14px;font:inherit;flex:1}
+.jfilters input{flex:2}
+.jgrid,.jgallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.jcard,.jarticle{background:white;border-radius:8px;overflow:hidden;text-decoration:none;color:var(--navy);box-shadow:0 2px 6px #0001}
+.jcard{display:flex;flex-direction:column;border-bottom:4px solid transparent}
+.jcard:hover,.jcard:focus-visible{border-color:var(--orange)}
+.jhero{grid-column:span 2;display:grid;grid-template-columns:1.15fr 1fr;border-color:var(--orange)}
+.jhero:not(:has(img)),.jhero:only-child{grid-column:1/-1}
+.jhero:not(:has(img)){display:block}
+.jcard img{width:100%;align-self:center;max-height:350px;object-fit:contain}
+.jcopy{padding:22px;display:flex;flex-direction:column;align-items:start;justify-content:center}
+.jmeta{font-size:.87rem;color:#53565b;gap:6px 12px}
+.jmeta span{font-weight:bold;color:#9e4200}
+.jcard h2{font:italic 800 1.55rem/1.1 var(--sport);text-transform:uppercase;margin:12px 0}
+.jcopy p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 14px;font-size:.95rem}
+.jmore{margin-top:8px}
+.jtag{padding:3px 9px;background:var(--orange);text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+.jarticle{margin:16px auto;padding:clamp(16px,3vw,34px);max-width:920px}
+.jarticle h1{margin-top:12px}
+.jarticle img{max-width:100%;height:auto;max-height:560px;display:block;margin:auto}
+.jintro{font-size:1.1rem;font-weight:bold}
+.jgallery{margin-top:16px}
+.jpdf{margin:14px 14px 0 0}
+@media(max-width:940px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.jgrid,.jhero{display:flex;flex-direction:column}.jfilters>*{flex-basis:100%!important;width:100%}.jcopy{padding:16px}.jgallery{grid-template-columns:1fr 1fr}}

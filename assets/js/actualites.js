@@ -1,118 +1,102 @@
-/* Actualités du club publiées depuis Pages CMS */
-document.addEventListener("DOMContentLoaded", async () => {
-  const target = document.getElementById("actualites-list");
-  if (!target) return;
-  const basePath = window.location.pathname.endsWith("/")
-    ? window.location.pathname.slice(0, -1)
-    : window.location.pathname.slice(0, window.location.pathname.lastIndexOf("/"));
-  const assetUrl = value => {
-    if (!value) return "";
-    const path = String(value);
-    if (path.indexOf("://") > 0) return path;
-    return basePath + "/" + (path.startsWith("/") ? path.slice(1) : path);
-  };
-  try {
-    const response = await fetch("content/actualites.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Actualités indisponibles");
-    const data = await response.json();
-    const published = (Array.isArray(data.actualites) ? data.actualites : []).filter(article =>
-      (!article.status || article.status === "published") && article.published !== false &&
-      (!document.querySelector(".hero") || article.home !== false));
-    const year = document.getElementById("archive-year");
-    if (year) {
-      const years = [...new Set(published.map(a => a.date?.slice(0,4)).filter(Boolean))].sort().reverse();
-      for (const y of years) year.add(new Option(y,y));
-      year.onchange = show;
-    }
-    function show(){
-    const articles = year?.value ? published.filter(a => a.date?.startsWith(year.value+"-")) : published;
-    target.replaceChildren();
-    if (!articles.length) {
-      const empty = document.createElement("p");
-      empty.className = "notice";
-      empty.textContent = "Les actualités du club seront publiées ici.";
-      target.appendChild(empty);
-    }
-    articles.slice().sort((a,b) => String(b.date || "").localeCompare(String(a.date || ""))).forEach(article => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.id = "article-" + data.actualites.indexOf(article);
-      if (article.image) {
-        const image = document.createElement("img");
-        image.src = assetUrl(article.image);
-        image.alt = article.titre || "Actualité du club";
-        image.loading = "lazy";
-        image.style.width = "100%";
-        image.style.height = "auto";
-        image.style.borderRadius = "12px";
-        card.appendChild(image);
-      }
-      const title = document.createElement("h3");
-      title.textContent = article.titre || "Actualité du club";
-      card.appendChild(title);
-      if (article.date) {
-        const date = document.createElement("p");
-        date.className = "document-meta";
-        const parsed = new Date(article.date + "T12:00:00");
-        date.textContent = Number.isNaN(parsed.getTime()) ? article.date : new Intl.DateTimeFormat("fr-FR").format(parsed);
-        card.appendChild(date);
-      }
-      if (article.texte) {
-        const body = typeof window.renderCmsText === "function"
-          ? window.renderCmsText(article.texte) : document.createElement("p");
-        if (body.tagName === "P") body.textContent = article.texte;
-        card.appendChild(body);
-      }
-      target.appendChild(card);
-      if(location.hash==="#"+card.id)card.scrollIntoView();
-    });
-
-    }
-    show();
-    if (!document.querySelector(".hero")) return;
-    const events = Array.isArray(data.evenements) ? data.evenements.slice() : [];
-    const today = new Date().toISOString().slice(0, 10);
-    const upcoming = events.filter(event => !event.date || event.date >= today)
-      .sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
-    if (upcoming.length) {
-      const section = document.createElement("section");
-      const heading = document.createElement("div");
-      heading.className = "section-head";
-      heading.textContent = "Calendrier du club";
-      const body = document.createElement("div");
-      body.className = "section-body";
-      const grid = document.createElement("div");
-      grid.className = "grid";
-      upcoming.forEach(event => {
-        const card = document.createElement("article");
-        card.className = "card";
-        const title = document.createElement("h3");
-        title.textContent = event.titre || "Événement du club";
-        card.appendChild(title);
-        if (event.date) {
-          const date = document.createElement("p");
-          date.className = "document-meta";
-          const parsed = new Date(event.date + "T12:00:00");
-          date.textContent = Number.isNaN(parsed.getTime()) ? event.date : new Intl.DateTimeFormat("fr-FR").format(parsed);
-          card.appendChild(date);
-        }
-        if (event.description) {
-          const description = document.createElement("p");
-          description.textContent = event.description;
-          card.appendChild(description);
-        }
-        grid.appendChild(card);
-      });
-      body.appendChild(grid);
-      section.appendChild(heading);
-      section.appendChild(body);
-      const currentBlock = target.closest(".section-body");
-      if (currentBlock) currentBlock.after(section);
-    }
-  } catch (error) {
-    const message = document.createElement("p");
-    message.className = "notice";
-    message.textContent = "Les actualités ne peuvent pas être chargées pour le moment.";
-    target.replaceChildren(message);
+function journalNode(parent,tag,cls,text){
+ const e=document.createElement(tag);e.className=cls||'';e.textContent=text||'';parent.append(e);return e
+}
+function journalPhoto(parent,path,alt='',preview=false){
+ if(!/^\/?assets\/img\/[\w.-]+\.(jpg|jpeg|webp|png)$/i.test(path)&&!(preview&&/^data:image\/jpeg;base64,/.test(path)))return
+ const img=journalNode(parent,'img');img.src=path;img.alt=alt;img.onerror=()=>img.remove()
+}
+function journalMeta(parent,a,categories){
+ const line=journalNode(parent,'div','jmeta')
+ const cat=categories.find(c=>c.id===a.category)
+ if(cat)journalNode(line,'span','',cat.name)
+ if(a.date&&/^\d{4}-\d\d-\d\d$/.test(a.date))journalNode(line,'time','',new Date(a.date+'T12:00:00').toLocaleDateString('fr-FR',{dateStyle:'long'}))
+}
+function journalArticle(root,a,categories,preview=false){
+ const el=journalNode(root,'article','jarticle')
+ journalMeta(el,a,categories)
+ journalNode(el,'h1','page-title',a.titre)
+ journalPhoto(el,a.image,a.titre,preview)
+ if(a.summary)journalNode(el,'p','jintro',a.summary)
+ if(a.texte)el.append(window.renderCmsText(a.texte))
+ const gallery=journalNode(el,'div','jgallery')
+ for(const [i,src] of (a.photos||[]).entries()){
+  if(a.texte?.includes(']('+src+')')||preview&&a.texte?.includes('](https://preview.invalid/'+i+')'))continue
+  journalPhoto(gallery,src,'',preview)
+ }
+ for(const doc of a.documents||[]){
+  if(!/^\/?assets\/docs\/[\w.-]+\.pdf$/i.test(doc.url)&&!(preview&&/^data:application\/pdf;base64,/.test(doc.url)))continue
+  const link=journalNode(el,'a','jpdf','PDF · '+doc.name)
+  link.href=doc.url;link.download=doc.name
+ }
+}
+function journal(root,data){
+ const archive=root.dataset.view==='archives',params=new URLSearchParams(location.search)
+ const categories=data.categories||[]
+ const list=data.actualites.filter(a=>(a.status==null||a.status==='published')&&a.published!==false&&!a.deletedAt)
+ .sort((a,b)=>(b.date||'').localeCompare(a.date||''))
+ root.replaceChildren()
+ const legacy=location.hash.match(/^#article-(\d+)$/)
+ const back=archive?'archives.html':'actualites.html'
+ if(params.has('id')||legacy){
+  const a=list.find(v=>legacy?v.legacyIndex===Number(legacy[1]):v.id===params.get('id'))
+  params.delete('id')
+  journalNode(root,'a','jback',archive?'← Retour aux archives':'← Retour aux actualités').href=back+'?'+params
+  if(a){journalArticle(root,a,categories);document.title=a.titre+' · Les Archers de Châteaurenard'}
+  else journalNode(root,'p','notice','Cette publication est indisponible.')
+  return
+ }
+ const head=journalNode(root,'div','jhead')
+ journalNode(head,'h1','page-title',archive?'Archives':'Actualités')
+ journalNode(head,'a','jback',archive?'← Actualités':'Voir les archives →').href=archive?'actualites.html':'archives.html'
+ const filters=journalNode(root,'div','jfilters')
+ function control(tag,name,label){
+  const input=journalNode(filters,tag)
+  input.setAttribute('aria-label',label)
+  if(tag==='select')input.add(new Option(label,''))
+  else {input.type='search';input.placeholder=label}
+  input.oninput=()=>{input.value?params.set(name,input.value):params.delete(name);show()}
+  return input
+ }
+ const q=control('input','q','Rechercher un article…');q.value=params.get('q')||''
+ const cat=control('select','cat','Toutes les catégories')
+ for(const c of categories)if(c.active!==false)cat.add(new Option(c.name,c.id))
+ cat.value=params.get('cat')||'';if(cat.selectedIndex<0)cat.selectedIndex=0
+ let year
+ if(archive){
+  year=control('select','year','Toutes les années')
+  for(const y of new Set(list.map(a=>a.date?.slice(0,4)).filter(Boolean)))year.add(new Option(y,y))
+  year.value=params.get('year')||'';if(year.selectedIndex<0)year.selectedIndex=0
+ }
+ const out=journalNode(root,'div','jgrid')
+ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ function show(){
+  out.replaceChildren()
+  const matches=list.filter(a=>(!cat.value||cat.value===a.category)&&(!year?.value||a.date?.startsWith(year.value))&&norm([a.titre,a.texte,a.summary].join(' ')).includes(norm(q.value.trim())))
+  const lead=matches.find(a=>a.featured)||matches[0]
+  if(!matches.length)return journalNode(out,'p','notice','Aucun article trouvé.')
+  const searching=archive||q.value||cat.value
+  const items=searching?matches:[lead,...matches.filter(a=>a!==lead)]
+  function draw(a,hero){
+   const card=journalNode(out,'a','jcard'+(hero?' jhero':''))
+   const url=new URLSearchParams(params);url.set('id',a.id)
+   card.href=back+'?'+url
+   journalPhoto(card,a.image)
+   const box=journalNode(card,'div','jcopy')
+   if(a.featured)journalNode(box,'b','jtag','À la une')
+   journalMeta(box,a,categories)
+   journalNode(box,'h2','',a.titre)
+   const intro=a.summary||a.texte
+   if(intro)journalNode(box,'p','',intro.replace(/!\[[^\]]*\]\([^)]+\)/g,'').replace(/[*_#]/g,''))
+   journalNode(box,'span','jmore','Lire la suite →')
   }
-});
+  const count=searching?items.length:Math.max(1,Number(data.limit)||6)
+  items.slice(0,count).forEach((a,i)=>draw(a,!searching&&!i))
+  if(items.length>count){
+   const more=journalNode(out,'button','button','Afficher les autres articles')
+   more.onclick=()=>{more.remove();items.slice(count).forEach(a=>draw(a,false))}
+  }
+ }
+ show()
+}
+const journalRoot=document.getElementById('journal')
+if(journalRoot)fetch('content/actualites.json',{cache:'no-store'}).then(r=>r.json()).then(data=>journal(journalRoot,data)).catch(()=>journalRoot.textContent='Les articles sont momentanément indisponibles.')

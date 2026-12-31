@@ -44,7 +44,7 @@ function renderHome(host,page,articles,media=path=>path){
   const recent=pool.filter(a=>a!==lead).slice(0,page.recentCount??3)
   function card(parent,a,first){
    const link=add(parent,'a',first?'feature':'recent')
-   link.href='actualites.html#article-'+articles.indexOf(a)
+   link.href=a.id?'actualites.html?id='+encodeURIComponent(a.id):'actualites.html#article-'+articles.indexOf(a)
    if(a.image)picture(link,a.image)
    const box=add(link,'div')
    const date=new Date(a.date+'T12:00:00')
