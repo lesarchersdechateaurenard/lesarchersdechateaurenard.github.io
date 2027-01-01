@@ -1,3 +1,25 @@
 {
-  "resultats": []
+  "resultats": [
+    {
+      "titre": "Compétition chocolat",
+      "date": "2026-12-13",
+      "lieu": "SAINT MARTIN DE CRAU",
+      "saison": "2026–2027",
+      "discipline": "Salle 18 m",
+      "description": "",
+      "featured": true,
+      "published": "2027-01-01",
+      "archive": false,
+      "image": "",
+      "docs": [
+        {
+          "titre": "S_1313090_20261212_78134",
+          "url": "assets/docs/resultats/3f584208eb7e22d5525f582e2ccbfe67ef2658080d6d358978286c2b852aa9e9.pdf"
+        }
+      ],
+      "fichier": "assets/docs/resultats/3f584208eb7e22d5525f582e2ccbfe67ef2658080d6d358978286c2b852aa9e9.pdf"
+    }
+  ],
+  "settings": {},
+  "release": "757fcbe1-17e7-41c3-830f-29369c129584"
 }
