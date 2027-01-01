@@ -9,7 +9,7 @@
 .profile-copy{width:67%;font-size:1.08rem}
 .profile-kicker{font-size:clamp(1.6rem,3vw,2.55rem)}
 .profile-logo{margin:auto 5% auto auto;width:13%;max-width:145px;border-radius:50%;border:3px solid var(--orange);background:white}
-.profile-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.profile-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
 .profile-links a{display:flex;flex-direction:column;border-top:4px solid var(--orange);text-decoration:none;color:var(--navy)}
 .profile-links span{margin-top:auto;padding-top:16px;font-weight:bold;color:#a44400}
 .profile-links a:hover span{text-decoration:underline}

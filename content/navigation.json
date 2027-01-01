@@ -30,14 +30,6 @@
         {
           "label": "Horaires et lieux",
           "url": "horaires.html"
-        },
-        {
-          "label": "Adhésions",
-          "url": "adhesions.html"
-        },
-        {
-          "label": "Règlements",
-          "url": "reglements.html"
         }
       ]
     },
@@ -46,16 +38,16 @@
       "url": "concours.html",
       "children": [
         {
-          "label": "Nos concours",
+          "label": "Concours du club",
           "url": "concours.html"
-        },
-        {
-          "label": "Calendrier des concours",
-          "url": "calendrier-regional.html"
         },
         {
           "label": "Résultats",
           "url": "resultats.html"
+        },
+        {
+          "label": "Calendrier des concours",
+          "url": "calendrier-regional.html"
         }
       ]
     },

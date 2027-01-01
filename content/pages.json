@@ -15,12 +15,6 @@
               "text": "Consultez les mandats et les informations sur les compétitions organisées par le club.",
               "link_label": "Découvrir les concours",
               "link_url": "concours.html"
-            },
-            {
-              "title": "Rejoindre le club",
-              "text": "Découvrez les informations utiles pour pratiquer le tir à l’arc.",
-              "link_label": "Adhésions",
-              "link_url": "adhesions.html"
             }
           ]
         },
@@ -65,12 +59,6 @@
               "text": "Retrouvez les créneaux d'entraînement et les lieux de pratique.",
               "link_label": "Consulter les horaires",
               "link_url": "horaires.html"
-            },
-            {
-              "title": "Adhésions",
-              "text": "Informations pour découvrir le club et rejoindre les archers.",
-              "link_label": "Préparer son adhésion",
-              "link_url": "adhesions.html"
             }
           ]
         },
@@ -112,39 +100,6 @@
           "type": "text",
           "heading": "À savoir",
           "body": "Les horaires peuvent évoluer selon la saison et les disponibilités des installations. Contactez le club pour confirmation."
-        }
-      ]
-    },
-    {
-      "slug": "adhesions.html",
-      "title": "Adhésions",
-      "lead": "Envie de découvrir le tir à l'arc ou de rejoindre le club ?",
-      "sections": [
-        {
-          "type": "cards",
-          "cards": [
-            {
-              "title": "Découvrir",
-              "text": "Les modalités d'essai et d'accueil des nouveaux archers seront précisées ici."
-            },
-            {
-              "title": "Documents",
-              "text": "Les documents nécessaires à l'inscription seront mis à disposition par le club."
-            },
-            {
-              "title": "Tarifs",
-              "text": "Les tarifs de la saison seront ajoutés après validation par le bureau."
-            }
-          ]
-        },
-        {
-          "type": "notice",
-          "body": "Pour connaître les modalités actuelles, prenez contact avec le club."
-        },
-        {
-          "type": "button",
-          "label": "Contacter le club",
-          "url": "contact.html"
         }
       ]
     },

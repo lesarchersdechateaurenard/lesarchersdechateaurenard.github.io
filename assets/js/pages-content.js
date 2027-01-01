@@ -193,6 +193,39 @@
     if(links.children.length)wrapper.append(links)
     main.replaceChildren(head,wrapper)
   }
+  function renderVenues(main,page){
+    main.replaceChildren(el('h1','page-title',page.title),el('p','lead',page.lead))
+    for(const section of array(page.sections)){
+      if(section.type==='cards'){
+        const grid=el('div','venues')
+        for(const card of array(section.cards)){
+          const slots=array(card.slots).filter(s=>s.day||s.hours)
+          const text=(card.text||'').replace(slots.length?/Jours et horaires : à compléter\./g:/$/,'').trim()
+          if(!card.title&&!text&&!slots.length)continue
+          const box=el('article')
+          if(card.title)box.append(el('h2','',card.title))
+          if(text)box.append(el('p','',text))
+          if(slots.length){
+            const list=el('ul')
+            for(const slot of slots){
+              const row=el('li')
+              if(slot.day)row.append(el('strong','',slot.day))
+              if(slot.hours)row.append(el('span','',slot.hours))
+              list.append(row)
+            }
+            box.append(list)
+          }
+          grid.append(box)
+        }
+        if(grid.children.length)main.append(grid)
+      }else if(section.type==='text'&&(section.heading||section.body)){
+        const note=el('aside','venue-info')
+        if(section.heading)note.append(el('h2','',section.heading))
+        if(section.body)note.append(el('p','',section.body))
+        main.append(note)
+      }else renderSection(main,section)
+    }
+  }
   async function init() {
     if(document.getElementById("journal"))return;
     try {
@@ -205,6 +238,7 @@
         || (location.pathname.endsWith("/") ? array(data.pages).find(p => p.slug === "index.html") : null);
       const main = document.querySelector("main");
       if (!page || !main) return;
+      if (slug==='horaires.html') return renderVenues(main,page);
       if (slug==='club.html') return renderClub(main,page);
       const sections = array(page.sections);
       const isHome = page.slug === "index.html";

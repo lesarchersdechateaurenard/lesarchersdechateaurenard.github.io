@@ -421,9 +421,9 @@ body{background:var(--surface)}
 .site-footer{border:0}
 .site-header{background:#151617;border-color:#393939}
 .site-header .brand{font-style:italic;letter-spacing:-.04em}
-.site-header .club-logo{height:51px}
+.site-header .club-logo{height:min(calc(var(--brand-size) * .75),calc(var(--header-height) - 10px))}
 .main-menu>li>.nav-line>a,.home-heading h2,#home h3,.club-cover h1{font-family:Sport,Impact,"Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;font-style:italic}
-.main-menu>li>.nav-line>a{font-size:19px;padding:12px 14px 6px}
+.main-menu>li>.nav-line>a{font-size:calc(var(--menu-size) + 2px);padding:12px 14px 6px}
 .head:not(.compact) .main-menu>li>.nav-line.selected{background:var(--orange);box-shadow:none;clip-path:polygon(10% 0,100% 0,90% 100%,0 100%)}
 .head:not(.compact) .main-menu>li>.nav-line.selected>a{color:#151617}
 .nav-line,.site-header .compact .menu-toggle{border-radius:4px}
@@ -438,4 +438,4 @@ body{background:var(--surface)}
 main h1.page-title{font:italic 800 clamp(1.9rem,4vw,2.7rem)/1.16 var(--sport)}
 .page-title:after{display:none}
 .site-header .main-menu>li>.nav-line>a{font-family:var(--sport);padding-block:9px}
-@media(max-width:600px){.site-header .brand .club-logo{height:44px}}
+@media(max-width:600px){.site-header .brand .club-logo{height:min(44px, var(--brand-size))}}
