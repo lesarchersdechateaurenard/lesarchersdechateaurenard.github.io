@@ -5,7 +5,7 @@
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <meta content="Recherchez les concours de tir à l’arc en PACA et en Occitanie." name="description"/>
   <title>
-   Calendrier régional — Les Archers de Châteaurenard
+   Calendrier des concours — Les Archers de Châteaurenard
   </title>
   <link href="assets/css/style.css" rel="stylesheet"/>
  <style>#agenda{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:20px auto 36px;color:var(--navy);font:16px/1.45 system-ui}
@@ -52,30 +52,31 @@
 #selection a:hover{text-decoration:underline}
 #selection small{font-size:14px}
 @media(max-width:740px){#selection article{grid-template-columns:82px minmax(0,1fr);gap:12px;padding:12px}#selection article>div:last-child{grid-column:1/-1;justify-content:space-around}#selection a{text-align:center;flex:1;font-size:14px;padding:12px 5px}}
-</style></head>
+</style><link rel="stylesheet" href="assets/css/calendrier.css"></head>
  <body>
   <header class="site-header"><div class="container head"><a href="index.html">Les Archers de Châteaurenard</a><a href="concours.html">Concours</a></div></header>
   <main class="container">
-<h1 class="page-title">Calendrier régional</h1>
-<p class="lead">Tir sur cible en PACA, y compris les Spéciales Jeunes et les mixtes. Pour l’Occitanie, utilise la recherche FFTA dans les filtres.</p>
-<button id="switch" aria-expanded="false" aria-controls="agenda">Calendrier et filtres</button><div id="agenda">
+<h1 class="page-title">Calendrier des concours</h1>
+<div id="agenda" class="open">
 <div class="dates">
 <div class="bar"><button id="prev" aria-label="Mois précédent">‹</button><strong id="month" aria-live="polite"></strong><button id="next" aria-label="Mois suivant">›</button></div>
 <div class="days" id="days"></div>
-<p>Sélectionne un jour ou choisis une période. Un point orange indique un concours PACA. Un cercle vide indique que les filtres masquent tous les concours de ce jour.</p>
-<div class="quick"><button id="weekend">Ce week-end</button><button id="whole">Mois affiché</button><button id="future">12 mois à venir</button></div>
+<p>Les jours de concours sont en orange. Un contour orange indique que les filtres masquent les concours du jour.</p>
+<div class="quick"><button id="now">Aujourd’hui</button><button id="weekend">Ce week-end</button><button id="whole">Mois affiché</button><button id="future">12 mois à venir</button></div>
 </div>
 <div class="params">
+<label>Saison et archives<select id="season"><option value="">Calendrier général</option></select></label>
 <label>Région<select id="region"><option value="">PACA et Occitanie</option><option>PACA</option><option>Occitanie</option></select></label>
 <label>Département<select id="dep"></select></label>
 <label>Discipline<select id="sport"><option value="">Toutes les disciplines</option></select></label>
+<label class="club">Club organisateur<select id="organizer"><option value="">Tous les clubs</option></select></label>
 <div class="range"><label>Du<input id="from" type="date"></label><label>Au<input id="to" type="date"></label></div>
 <p id="info" aria-live="polite"></p>
 <a id="go" href="https://www.ffta.fr/competitions" target="_blank" rel="noopener">Calendrier complet FFTA ↗</a>
-<p>Les résultats et les mandats disponibles s’ouvrent sur le site officiel. Pour inclure les concours sur plusieurs jours, élargis la période.</p>
+<p>Pour l’Occitanie et les mandats disponibles, consulte les fiches officielles de la FFTA.</p>
 <button id="reset">Réinitialiser les filtres</button>
 </div></div>
-<section id="paca"><div class="heading"><h2 id="total" aria-live="polite">Chargement des concours…</h2><button id="pacaShow">Tous les prochains concours</button></div><div id="filterNotice" hidden><span id="filterText"></span><button id="clearPeriod">Voir tous les concours PACA de cette période</button></div><div id="selection"></div><p id="stamp"></p><p>Sources · <a href="https://www.tirarcpaca.fr/evenements">Comité PACA</a> et <a href="https://www.ffta.fr/competitions">FFTA</a>. Sélection non exhaustive.</p></section></main>
+<section id="paca"><div class="heading"><h2 id="total" aria-live="polite">Chargement des concours…</h2><button id="pacaShow">Tous les prochains concours</button></div><div id="filterNotice" hidden><span id="filterText"></span><button id="clearPeriod">Voir tous les concours PACA de cette période</button></div><div id="calendarDownloads"></div><div id="selection"></div><p id="stamp"></p><p>Sources · <a href="https://www.tirarcpaca.fr/evenements">Comité PACA</a> et <a href="https://www.ffta.fr/competitions">FFTA</a>. Sélection non exhaustive.</p></section></main>
   <footer class="site-footer">
    <div class="container foot">
     <div class="footer-brand">
@@ -106,6 +107,7 @@
   <script src="assets/js/main.js">
   </script>
    <script src="assets/js/theme.js"></script>
+  <script src="assets/js/calendarExports.js"></script>
   <script>(()=>{
 const $=id=>document.getElementById(id)
 const regions={PACA:[4,5,6,13,83,84],Occitanie:[9,11,12,30,31,32,34,46,48,65,66,81,82]}
@@ -126,10 +128,18 @@ function options(){
 function range(a,b){$('from').value=stamp(a);$('to').value=stamp(b);cursor=month(a);render()}
 function full(){range(cursor,month(cursor,1,0))}
 let meetings=[],loaded=false
+function season(e){
+ const year=Number(e.start.slice(0,4))
+ return String(year-(e.start.slice(5,7)<'09'?1:0))
+}
 function visible(e){
- return e.end>=stamp(today)&&$('region').value!=='Occitanie'&&(!$('dep').value||e.dep===Number($('dep').value))&&(!$('sport').value||String(e.sport)===$('sport').value||e.extraSports?.some(code=>String(code)===$('sport').value))
+ return (!e.archived||!!$('season').value)&&(!$('season').value||season(e)===$('season').value)&&
+ (!$('organizer').value||e.club===$('organizer').value)&&$('region').value!=='Occitanie'&&(!$('dep').value||e.dep===Number($('dep').value))&&(!$('sport').value||String(e.sport)===$('sport').value||e.extraSports?.some(code=>String(code)===$('sport').value))
 }
 function merge(d){
+function excelAgendaKey(e){
+ return JSON.stringify(['excel',e.start,e.end,e.city,e.sport,e.title,e.club])
+}
  const result=[]
  const labels=Object.assign({},...[...(d.excel||[]),...d.auto,...d.picks,...d.manual].map(e=>e.federalLabels))
  for(const e of [...d.manual,...d.auto,...d.picks.filter(p=>p.ffta)]){
@@ -140,7 +150,7 @@ function merge(d){
  // Rapprocher à chaque lecture, même après remplacement du flux PACA.
  const cityKey=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').replace(/\bST\b/g,'SAINT').trim().replace(/ S ARGENS$/,' SUR ARGENS').replace(/^SANARY SUR MER$/,'SANARY')
  for(const source of d.excel||[]){
-  const e={...source,excelTitle:source.title}
+  const e={...source,excelTitle:source.title,excelKey:excelAgendaKey(source)}
   if(e.sport===111&&/debutant/i.test(cityKey([e.title,e.type].join(' '))))e.extraSports=[407]
   const matches=result.filter(x=>cityKey(x.city)===cityKey(e.city)&&x.start<=e.end&&x.end>=e.start&&
    (x.sport===e.sport||[111,112].includes(e.sport)||[111,112].includes(x.sport)))
@@ -151,6 +161,7 @@ function merge(d){
     if(!x.fixed&&(!x.ffta||e.fixed||e.fftaIds?.includes(x.ffta))){
      x.fftaIds=e.fftaIds;x.federalLabels=e.federalLabels
     }
+    x.excelKey=e.excelKey
     x.extraSports=e.extraSports
     if(e.fixed&&!x.fixed)x.ffta=e.fixed
     if(!x.ffta){x.ffta=e.ffta||'';x.review||=e.review}
@@ -203,19 +214,95 @@ function targetCalendar(events){
  }
  return result
 }
+function legacyAgendaKey(e){
+ const ids=(e.fftaIds?.length?e.fftaIds:[e.ffta]).filter(Boolean).map(String).sort()
+ return JSON.stringify(ids.length?['ffta',...ids]:e.id?['manual',e.id]:['local',e.start,e.end,e.city,e.sport,e.title,e.club])
+}
+function mandateURL(raw){
+ try{
+  const url=new URL(raw)
+  if(url.protocol==='https:'&&!url.username&&!url.password&&url.href.length<=1600)return url.href
+ }catch{}
+ return ''
+}
+function closedSeason(end,now=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})){
+ const year=Number(now.slice(0,4))-(now.slice(5,7)<'09'?1:0)
+ return end<year+'-09-01'
+}
+// Les références de la fédération peuvent arriver après une correction locale.
+function agendaIdentities(data){
+ const rows=targetCalendar(merge(data))
+ const counts=new Map()
+ const manual=new Set(data.manual.map(e=>e.id).filter(Boolean))
+ for(const e of rows){
+  const old=legacyAgendaKey(e)
+  // Un même concours peut être annoncé dans Excel avant le comité et la FFTA.
+  const manualKey=manual.has(e.id)?JSON.stringify(['manual',e.id]):null
+  const pacaKey=e.link?.startsWith('https://www.tirarcpaca.fr/')?JSON.stringify(['paca',e.link]):null
+  const formerExcel=e.excelTitle?JSON.stringify(['excel',e.start,e.end,e.city,e.sport,e.excelTitle,e.club]):null
+  const local=legacyAgendaKey({...e,ffta:'',fftaIds:[]})
+  e.keys=[...new Set([manualKey,e.excelKey,pacaKey,formerExcel,old,local].filter(Boolean))]
+  for(const key of e.keys)counts.set(key,(counts.get(key)||0)+1)
+ }
+ for(const e of rows){
+  e.keys=e.keys.filter(k=>counts.get(k)===1)
+  e.key=e.keys[0]||''
+ }
+ return rows
+}
+function calendarRows(data){
+ const rows=agendaIdentities(data)
+ for(const e of rows){
+  const read=map=>e.keys.map(key=>map?.[key]).find(v=>v!==undefined)
+  e.status=read(data.statuses)||'published'
+  e.archived=e.status==='archived'||closedSeason(e.end)
+  e.mandate=mandateURL(read(data.mandates))
+  delete e.keys
+  delete e.excelKey
+ }
+ return rows
+}
+function retainAgendaEdits(data){
+ if(!data.mandates&&!data.statuses)return
+ for(const {key,keys} of agendaIdentities(data)){
+  for(const map of [data.mandates,data.statuses]){
+   if(!map)continue
+   for(const alias of keys.slice(1)){
+    if(!Object.hasOwn(map,alias))continue
+    map[key]??=map[alias]
+    delete map[alias]
+   }
+  }
+ }
+}
+function calendarDesign(value){
+ if(!value||typeof value.title!=='string'||!value.title.trim()||value.title.length>90||/[\x00-\x1f]/.test(value.title))return null
+ const {accent,dark}=value
+ if(![accent,dark].every(c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c)))return null
+ function luminance(c){
+  return [1,3,5].reduce((sum,i,k)=>{
+   const x=parseInt(c.slice(i,i+2),16)/255
+   return sum+[.2126,.7152,.0722][k]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+  },0)
+ }
+ if((luminance(accent)+.05)/(luminance(dark)+.05)<4.5)return null
+ return {title:value.title.trim(),accent,dark}
+}
 function cards(a,b){
  if(!loaded)return
  const box=$('selection');box.replaceChildren()
- const period=meetings.filter(e=>e.end>=stamp(today)&&e.start<=b&&e.end>=a&&a<=b)
+ const period=meetings.filter(e=>(!e.archived||$('season').value)&&a&&b&&e.start<=b&&e.end>=a&&a<=b)
  const rows=period.filter(visible)
+ calendarExports($('calendarDownloads'),rows,disciplines)
  const hidden=period.length-rows.length
  $('filterNotice').hidden=!hidden
  if(hidden){
-  const active=['region','dep','sport'].filter(k=>$(k).value&&(k!=='region'||$(k).value==='Occitanie')).map(k=>$(k).selectedOptions[0].textContent)
+  const active=['region','dep','sport','organizer','season'].filter(k=>$(k).value&&(k!=='region'||$(k).value==='Occitanie')).map(k=>$(k).selectedOptions[0].textContent)
   $('filterText').textContent=hidden+' concours PACA '+(hidden===1?'masqué':'masqués')+' par les filtres · '+active.join(' · ')
   $('clearPeriod').textContent=a===b?'Voir tous les concours PACA de ce jour':'Voir tous les concours PACA de cette période'
  }
- $('total').textContent=hidden?rows.length+' sur '+period.length+' concours PACA':rows.length+' concours'+(rows.length?' à venir':' affiché')
+ const periodName=a===b&&a?date(a).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):a&&b?date(a).toLocaleDateString('fr-FR')+' – '+date(b).toLocaleDateString('fr-FR'):''
+ $('total').textContent=rows.length+' concours · '+periodName
  const add=(parent,tag,label)=>{const n=document.createElement(tag);n.textContent=label;parent.append(n);return n}
  if(!period.length) add(box,'p',$('region').value==='Occitanie'?'Pour l’Occitanie, ouvre la recherche FFTA ci-dessus.':'Aucun concours annoncé sur cette période avec ces filtres. Essaie « Tous les prochains concours ».')
  for(const e of rows){
@@ -226,6 +313,9 @@ function cards(a,b){
  add(badge,'strong',pad(d.getDate()))
  add(badge,'small',d.toLocaleDateString('fr-FR',{month:'short',year:'numeric'}))
  const body=add(card,'div','')
+ const badgeText={cancelled:'Annulé',postponed:'Reporté',archived:'Archivé'}[e.status]||(e.archived?'Archivé':'')
+ if(badgeText)add(body,'b',badgeText).className='event-status'
+ if(e.info)add(body,'p',e.info)
  const discipline=e.discipline||disciplines[e.sport]
  const titles=e.officialTitles.length?e.officialTitles:[e.title||discipline]
  for(const title of titles)add(body,'h3',title)
@@ -243,29 +333,46 @@ function cards(a,b){
   link(name+' ↗','https://www.ffta.fr/epreuve/'+id)
  }
  else add(links,'small',e.review?'Fiche à vérifier':'Fiche à venir')
+ if(e.mandate)link('Voir le mandat ↗',e.mandate)
  if(e.link?.startsWith('https://www.tirarcpaca.fr/'))link('Comité PACA ↗',e.link)
  }
 }
 function upcoming(){
  const end=new Date(today);end.setFullYear(end.getFullYear()+1)
- const first=meetings.find(visible)
+ const first=meetings.find(e=>e.end>=stamp(today)&&visible(e))
  range(today,end)
- if(first){cursor=month(date(first.start));render()}
+ if(first&&first.start>stamp(today)&&first.start<=stamp(end)){cursor=month(date(first.start));render()}
 }
 $('clearPeriod').onclick=()=>{
- $('region').value='PACA';options();$('sport').value='';render()
+ $('season').value=$('organizer').value='';$('region').value='PACA';options();$('sport').value='';render()
  $('paca').scrollIntoView({block:'start'})
 }
-$('pacaShow').onclick=()=>{$('region').value='PACA';options();$('sport').value='';upcoming()}
-$('switch').onclick=()=>{
- const open=$('agenda').classList.toggle('open')
- $('switch').setAttribute('aria-expanded',String(open))
- $('switch').textContent=open?'Masquer le calendrier et les filtres':'Calendrier et filtres'
+$('pacaShow').onclick=()=>{$('season').value=$('organizer').value='';$('region').value='PACA';options();$('sport').value='';upcoming()}
+$('now').onclick=()=>{$('season').value='';range(today,today)}
+$('season').onchange=()=>{
+ const y=Number($('season').value)
+ if(!y)return full()
+ const first=meetings.find(e=>season(e)===String(y))
+ range(new Date(y,8,1,12),new Date(y+1,7,31,12))
+ if(first){cursor=month(date(first.start));render()}
 }
+$('organizer').onchange=render
 fetch('content/regional.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
- meetings=targetCalendar(merge(d));loaded=true
- $('stamp').textContent='Dernière synchronisation le '+date(d.updated||'2026-12-29').toLocaleDateString('fr-FR')+' · Vérifie les horaires et les changements sur la fiche officielle.'
- upcoming()
+ const design=calendarDesign(d.design)
+ if(design){
+  const main=document.querySelector('main')
+  main.querySelector('h1').textContent=design.title
+  document.title=design.title+' — Les Archers de Châteaurenard'
+  main.style.setProperty('--orange',design.accent)
+  main.style.setProperty('--navy',design.dark)
+  main.style.setProperty('--ink',design.dark)
+ }
+ meetings=calendarRows(d)
+ for(const y of [...new Set(meetings.map(season))].sort().reverse())$('season').add(new Option(y+' – '+(Number(y)+1),y))
+ for(const club of [...new Set(meetings.map(e=>e.club).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr')))$('organizer').add(new Option(club,club))
+ loaded=true
+ $('stamp').textContent='Dernière synchronisation le '+(d.updated?date(d.updated).toLocaleDateString('fr-FR'):'—')+' · Vérifie les horaires et les changements sur la fiche officielle.'
+ render()
 }).catch(()=>{$('total').textContent='Calendrier indisponible. Consulte la FFTA.';$('agenda').classList.add('open')})
 
 function render(){
@@ -280,15 +387,15 @@ function render(){
  const d=month(cursor,0,n),v=stamp(d),btn=document.createElement('button')
  if(n===1)btn.style.gridColumnStart=String((d.getDay()+6)%7+1)
  btn.textContent=n;btn.setAttribute('aria-label',d.toLocaleDateString('fr-FR',{dateStyle:'full'}))
- btn.setAttribute('aria-pressed',String(v>=a&&v<=b))
+ btn.setAttribute('aria-pressed',String(a===b&&v===a))
  if(v===stamp(today))btn.setAttribute('aria-current','date')
- const events=meetings.filter(e=>v>=stamp(today)&&e.start<=v&&e.end>=v)
+ const events=meetings.filter(e=>(!e.archived||$('season').value)&&e.start<=v&&e.end>=v)
  if(events.length){
   const filtered=!events.some(visible)
   btn.className=filtered?'marked filtered':'marked'
   btn.setAttribute('aria-label',btn.getAttribute('aria-label')+(filtered?', concours masqués par les filtres':', concours'))
  }
- btn.onclick=()=>{range(d,d);$('paca').scrollIntoView({block:'start'})};grid.append(btn)
+ btn.onclick=()=>{range(d,d);grid.querySelector('[aria-pressed=true]').focus({preventScroll:true});$('paca').scrollIntoView({block:'start'})};grid.append(btn)
  }
  const ids=$('dep').value?[Number($('dep').value)]:deps()
  const url=new URL('https://www.ffta.fr/competitions')
@@ -303,13 +410,13 @@ function render(){
 $('prev').onclick=()=>{cursor=month(cursor,-1);full()}
 $('next').onclick=()=>{cursor=month(cursor,1);full()}
 $('whole').onclick=full
-$('weekend').onclick=()=>{let sat=new Date(today);sat.setDate(sat.getDate()+6-(sat.getDay()||7));const sun=new Date(sat);sun.setDate(sat.getDate()+1);range(sat,sun)}
-$('future').onclick=()=>{let end=new Date(today);end.setFullYear(end.getFullYear()+1);range(today,end)}
+$('weekend').onclick=()=>{$('season').value='';let sat=new Date(today);sat.setDate(sat.getDate()+6-(sat.getDay()||7));const sun=new Date(sat);sun.setDate(sat.getDate()+1);range(sat,sun)}
+$('future').onclick=()=>{$('season').value='';let end=new Date(today);end.setFullYear(end.getFullYear()+1);range(today,end)}
 $('region').onchange=()=>{options();render()}
 $('dep').onchange=$('sport').onchange=render
 $('from').onchange=()=>{if($('from').value)cursor=month(date($('from').value));render()}
 $('to').onchange=render
-$('reset').onclick=()=>{$('region').value='';$('sport').value='';options();cursor=month(today);full()}
+$('reset').onclick=()=>{$('organizer').value=$('season').value='';$('region').value='';$('sport').value='';options();cursor=month(today);full()}
 options()
 try{const [r,d,s]=JSON.parse(localStorage.getItem('filtresRegionaux')||'[]');if(regions[r])$('region').value=r;options();if(deps().includes(Number(d)))$('dep').value=d;if(disciplines[s])$('sport').value=s}catch{}
 full()
