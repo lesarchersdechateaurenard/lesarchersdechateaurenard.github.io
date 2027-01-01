@@ -193,36 +193,70 @@
     if(links.children.length)wrapper.append(links)
     main.replaceChildren(head,wrapper)
   }
-  function renderVenues(main,page){
+  function renderVenues(main,page,preview=false){
+    const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'})
+    const active=x=>x&&!x.hidden&&!x.deleted
+    const format=d=>d?d.split('-').reverse().join('/'):''
+    function period(start,end){
+      if(start&&start===end)return 'Le '+format(start)
+      return [start?'Du '+format(start):'',end?'au '+format(end):''].filter(Boolean).join(' ')
+    }
+    function availability(box,x){
+      const label=[x.season,period(x.start,x.end)].filter(Boolean).join(' · ')
+      if(label)box.append(el('small','venue-season',label))
+      if(!x.closed||x.until&&today>x.until)return
+      const title=x.from&&today<x.from?'Fermeture prévue':'Indisponible'
+      box.append(el('div','venue-closed',[title,period(x.from,x.until),x.message].filter(Boolean).join(' · ')))
+    }
+    function picture(box,card){
+      const holder=el('div','venue-photo')
+      box.append(holder)
+      const fallback=()=>{holder.classList.add('venue-placeholder');holder.replaceChildren(el('span','','◎'));holder.setAttribute('aria-hidden','true')}
+      const local=/^\/?assets\/img\/[\w.%-]+\.(?:png|jpe?g|gif|webp|avif)$/i.test(card.image)
+      if(!local&&!(preview&&/^data:image\/jpeg;base64,/.test(card.image)))return fallback()
+      const photo=el('img')
+      photo.alt=card.caption||'';photo.onerror=fallback;photo.src=card.image
+      holder.append(photo)
+    }
     main.replaceChildren(el('h1','page-title',page.title),el('p','lead',page.lead))
     for(const section of array(page.sections)){
       if(section.type==='cards'){
         const grid=el('div','venues')
-        for(const card of array(section.cards)){
-          const slots=array(card.slots).filter(s=>s.day||s.hours)
+        for(const card of array(section.cards).filter(active)){
+          const slots=array(card.slots).filter(s=>active(s)&&(s.day||s.hours||s.archers||s.closed||array(s.groups).some(active)))
           const text=(card.text||'').replace(slots.length?/Jours et horaires : à compléter\./g:/$/,'').trim()
-          if(!card.title&&!text&&!slots.length)continue
+          if(!card.title&&!text&&!slots.length&&!card.address)continue
           const box=el('article')
+          picture(box,card)
           if(card.title)box.append(el('h2','',card.title))
+          availability(box,card)
+          if(card.address)box.append(el('p','venue-address',card.address))
           if(text)box.append(el('p','',text))
+          const maps=card.route||(card.address?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(card.address):'')
+          if(maps)try{
+            const url=new URL(maps)
+            if(url.protocol==='https:'&&!url.username&&!url.password){
+              const a=el('a','venue-route','Itinéraire ↗')
+              a.href=url.href;a.rel='noopener noreferrer';a.target='_blank';box.append(a)
+            }
+          }catch{}
           if(slots.length){
             const list=el('ul')
             for(const slot of slots){
               const row=el('li')
               if(slot.day)row.append(el('strong','',slot.day))
               if(slot.hours)row.append(el('span','',slot.hours))
-              if(slot.archers?.trim()){
-                const group=el('span','',slot.archers.trim())
-                group.style.flexBasis='100%'
-                row.append(group)
-              }
+              const groups=[slot.archers,...array(slot.groups).filter(active).map(g=>g.name)].filter(Boolean)
+              if(groups.length)row.append(el('span','venue-group',groups.join(' · ')))
+              availability(row,slot)
+              if(slot.info)row.append(el('span','venue-group',slot.info))
               list.append(row)
             }
             box.append(list)
           }
           grid.append(box)
         }
-        if(grid.children.length)main.append(grid)
+        main.append(grid.children.length?grid:el('p','venue-info','Aucun lieu publié pour le moment.'))
       }else if(section.type==='text'&&(section.heading||section.body)){
         const note=el('aside','venue-info')
         if(section.heading)note.append(el('h2','',section.heading))
