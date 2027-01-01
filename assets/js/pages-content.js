@@ -211,6 +211,11 @@
               const row=el('li')
               if(slot.day)row.append(el('strong','',slot.day))
               if(slot.hours)row.append(el('span','',slot.hours))
+              if(slot.archers?.trim()){
+                const group=el('span','',slot.archers.trim())
+                group.style.flexBasis='100%'
+                row.append(group)
+              }
               list.append(row)
             }
             box.append(list)
