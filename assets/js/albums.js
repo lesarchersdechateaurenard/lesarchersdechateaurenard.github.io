@@ -17,7 +17,7 @@
  try{
  const r=await fetch('content/pages.json',{cache:'no-store'})
  const page=(await r.json()).pages.find(p=>p.slug==='galerie.html')
- const albums=page.sections.filter(a=>a.type==='gallery'&&!a.hidden&&a.photos?.length)
+ const albums=page.sections.filter(a=>a.type==='gallery'&&!a.hidden&&!a.deleted&&!a.draft&&a.photos?.length).sort((a,b)=>(b.date||'').localeCompare(a.date||''))
  main.replaceChildren()
  make(main,'h1',page.title,'page-title')
  make(main,'p',page.lead,'lead')
@@ -29,10 +29,42 @@
  const back=make(bar,'button','‹ Précédente'),counter=make(bar,'span'),next=make(bar,'button','Suivante ›')
  counter.setAttribute('aria-live','polite')
  let album,i,x
+ const actions=make(dialog,'div',null,'album-actions')
+ const download=make(actions,'a','Télécharger la photo')
+ const zip=make(actions,'button','Album ZIP')
+ const share=make(actions,'button','Partager')
+ const hint=make(dialog,'small')
+ hint.setAttribute('role','status')
+ const preview=location.protocol==='about:'
+ zip.onclick=async()=>{
+   zip.disabled=true
+   try{
+    const blob=await albumZip(album,(n,count)=>hint.textContent='Préparation · '+n+' / '+count)
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(blob);a.download='album.zip';a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+    hint.textContent='Archive prête.'
+   }catch{hint.textContent='Téléchargement impossible. Vérifie la connexion et les photos.'}
+   finally{zip.disabled=false}
+ }
+ share.onclick=async()=>{
+   const url=new URL(location.href)
+   url.hash=album.id?'album-'+album.id:''
+   try{
+     if(navigator.share)await navigator.share({title:album.heading,url:url.href})
+     else {await navigator.clipboard.writeText(url.href);hint.textContent='Lien de l’album copié.'}
+   }catch(e){if(e.name!=='AbortError')hint.textContent='Partage indisponible sur cet appareil.'}
+ }
  function show(n){
  const photos=album.photos
  i=(n+photos.length)%photos.length
  frame.replaceChildren();picture(frame,photos[i],album.heading)
+ hint.textContent=''
+ const src=frame.querySelector('img')?.src
+ download.hidden=!src||!album.download||preview
+ if(src){download.href=src;download.download=photos[i].name||'photo'}
+ zip.hidden=!album.zip||preview
+ share.hidden=!album.share||preview
  make(frame,'figcaption',photos[i].caption||album.heading)
  counter.textContent=(i+1)+' / '+photos.length
  back.disabled=next.disabled=photos.length===1
@@ -41,33 +73,45 @@
  dialog.onkeydown=e=>{if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')back.click()}
  frame.ontouchstart=e=>x=e.touches[0].clientX
  frame.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>45)show(i+(d<0?1:-1))}
- const label=make(main,'label','Catégorie','album-filter')
- const filter=make(label,'select')
+ const panel=make(main,'div',null,'album-filters')
+ const year=make(make(panel,'label','Année','album-filter'),'select')
+ const filter=make(make(panel,'label','Catégorie','album-filter'),'select')
+ const current=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'}).slice(0,4)
+ const yearOf=a=>a.date?.slice(0,4)||'undated'
+ const years=[...new Set([current,...albums.map(yearOf)])].sort().reverse()
+ year.add(new Option('Toutes les années',''))
+ for(const y of years)year.add(new Option(y==='undated'?'Sans date':y===current?y+' · année en cours':y,y))
+ year.value=current
  filter.add(new Option('Toutes les catégories',''))
- const groups=[]
- filter.onchange=()=>{
-   for(const [id,section] of groups)section.hidden=!!filter.value&&filter.value!==id
+ for(const c of page.categories||[])if(albums.some(a=>a.category===c.id))filter.add(new Option(c.name,c.id))
+ const holder=make(main,'div')
+ function draw(){
+  holder.replaceChildren()
+  const visible=albums.filter(a=>(!year.value||yearOf(a)===year.value)&&(!filter.value||a.category===filter.value))
+  const grid=make(holder,'div',null,'album-grid')
+  for(const a of visible){
+   const card=make(grid,'button',null,'card album-tile')
+   picture(card,a.photos[a.cover]||a.photos[0],a.heading)
+   make(card,'strong',a.heading)
+   const cat=page.categories?.find(c=>c.id===a.category)
+   make(card,'small',[cat?.name,a.date?.split('-').reverse().join('/'),a.photos.length+(a.photos.length===1?' photo':' photos')].filter(Boolean).join(' · '))
+   if(a.description)make(card,'span',a.description)
+   card.onclick=()=>{album=a;show(0);dialog.showModal()}
+  }
+  if(!visible.length){
+    make(holder,'p',albums.length?'Aucun album pour cette sélection.':'Les premiers albums seront bientôt disponibles.','notice')
+    if(albums.length)make(holder,'button','Voir toutes les archives','button').onclick=()=>{filter.value='';year.value='';draw()}
+  }
  }
- let count=0
- for(const c of page.categories||[]){
- const group=albums.filter(a=>a.category===c.id)
- if(!group.length)continue
- count++
- const section=make(main,'section',null,'album-group')
- groups.push([String(c.id),section])
- filter.add(new Option(c.name,c.id))
- make(section,'h2',c.name)
- const grid=make(section,'div',null,'album-grid')
- for(const a of group){
- const card=make(grid,'button',null,'card album-tile')
- picture(card,a.photos[a.cover]||a.photos[0],a.heading)
- make(card,'strong',a.heading)
- make(card,'small',(a.date?a.date.split('-').reverse().join('/')+' · ':'')+a.photos.length+(a.photos.length===1?' photo':' photos'))
- if(a.description)make(card,'span',a.description)
- card.onclick=()=>{album=a;show(0);dialog.showModal()}
+ year.onchange=filter.onchange=draw
+ draw()
+ function follow(){
+  const target=albums.find(a=>a.id&&location.hash==='#album-'+a.id)
+  if(!target)return
+  year.value=yearOf(target);filter.value='';draw()
+  album=target;show(0);if(!dialog.open)dialog.showModal()
  }
- }
- filter.disabled=!count
- if(!count)make(main,'p','Les premiers albums seront bientôt disponibles.','notice')
+ window.addEventListener('hashchange',follow)
+ follow()
  }catch{make(main,'p','Impossible de charger les albums. Réessaie dans un instant.')}
 })()

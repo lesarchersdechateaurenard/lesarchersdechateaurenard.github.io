@@ -14,3 +14,10 @@
 .album-view img{width:100%;height:65dvh;object-fit:contain}
 .album-view button{background:var(--orange);color:var(--ink);cursor:pointer;border:none;padding:12px;border-radius:8px;font-weight:bold;min-height:44px}
 .album-view div{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;gap:6px}
+.album-filters{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 20px}
+.album-filters .album-filter{flex:1 1 200px;display:grid;gap:5px;margin:0;min-width:0}
+.album-view .album-actions{justify-content:center;margin:10px 0}
+.album-actions a{background:white;color:#1b1c1d;padding:11px;border-radius:8px;font-weight:bold}
+.album-view [hidden]{display:none}
+.album-view:has(.album-actions>:not([hidden])) img{height:52dvh}
+.album-tile strong,.album-tile small,.album-tile span{overflow-wrap:anywhere;max-width:100%}
