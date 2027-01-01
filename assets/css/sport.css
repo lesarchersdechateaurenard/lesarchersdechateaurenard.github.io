@@ -1,5 +1,5 @@
 @font-face{font-family:Sport;src:url(../fonts/OpenSans-CondBold.ttf) format('truetype');font-weight:800;font-display:swap}
-:root{--surface:#f3f4f5;--sport:Sport,'Arial Narrow',sans-serif}
+:root{--bg:#ffdab5;--surface:var(--bg);--sport:Sport,'Arial Narrow',sans-serif}
 body{background:var(--surface)}
 main h1,.section-head,.card h2,.card h3,.meet h2,header h1{font:italic 800 clamp(1.25rem,2.4vw,1.55rem)/1.16 var(--sport);text-transform:uppercase;overflow-wrap:anywhere}
 main h1.page-title{font-size:clamp(1.9rem,4vw,2.7rem);border-left:6px solid var(--orange);padding-left:14px}
