@@ -9,13 +9,44 @@
   </title>
   <link href="assets/css/style.css" rel="stylesheet"/>
  <style>
-.meet{background:white;border:1px solid #dce3eb;box-shadow:0 5px 18px #0b234810;border-radius:14px;overflow:hidden;margin:18px 0;color:var(--navy)}
-.meet summary{display:flex;align-items:center;gap:20px;cursor:pointer;padding:22px;list-style:none}
-.meet summary::-webkit-details-marker{display:none}.cal{display:grid;min-width:72px;text-align:center;background:var(--navy);color:white;border-radius:10px;border-top:5px solid #f58216;padding:8px;line-height:1.15;text-transform:uppercase;font-size:13px;font-weight:bold}.cal strong{font-size:30px}
-.name{display:grid;gap:5px;flex:1;overflow-wrap:anywhere;min-width:0}.name strong{font-size:1.35rem;line-height:1.2}.name small{font-weight:bold;color:#465974}.plus{font-size:26px;font-weight:bold}.meet[open] .plus{transform:rotate(45deg)}.more{border-top:1px solid #dce3eb;padding:20px}.more p{white-space:pre-line;overflow-wrap:anywhere}.more h3{margin:0}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.status{background:#fff0dd;padding:10px 14px;border-radius:8px}#agenda{margin-bottom:26px}
-@media(max-width:550px){.meet summary{gap:10px;padding:14px}.cal{min-width:52px}.name strong{font-size:1.1rem}.more{padding:14px}}
+body.club-meets{background:var(--bg)}
+.club-meets main .lead,.club-meets main>p a{color:var(--navy)}
+#agenda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#agenda>p{grid-column:1/-1}
+.meet{background:white;color:var(--navy);overflow:hidden;overflow-wrap:anywhere}
+.meet summary{display:grid;grid-template-columns:88px 1fr;cursor:pointer;list-style:none}
+.meet summary::-webkit-details-marker{display:none}
+.meet summary:focus-visible{outline:3px solid var(--orange);outline-offset:-4px}
+.meet .cal{display:grid;place-content:center;justify-items:center;gap:8px;
+ background:var(--navy);color:white;border-right:4px solid var(--orange);
+ text-transform:uppercase;font:800 1rem/1 var(--sport)}
+.meet .cal:before{content:"";width:48px;aspect-ratio:1;border-radius:50%;
+ background:repeating-radial-gradient(circle,var(--orange) 0 4px,transparent 4px 10px)}
+.meet .cal strong{font-size:2rem}
+.meet .name{display:grid;gap:6px;padding:16px;min-width:0;align-content:center}
+.meet .name small{font-weight:700;color:#525255}
+.meet .name strong{font:italic 800 1.55rem/1.1 var(--sport);text-transform:uppercase}
+.meet .toggle{font-size:.9rem;font-weight:800;margin-top:4px}
+.meet .toggle:before{content:"+";display:inline-grid;place-items:center;background:var(--orange);
+ border-radius:50%;width:23px;height:23px;margin-right:8px}
+.meet[open] .toggle:before{content:"−"}
+.meet summary:hover .toggle{text-decoration:underline}
+.meet .more{border-top:1px solid #ddd;padding:16px}
+.meet .more p{white-space:pre-line;margin:2px 0 12px}
+.meet .more h3{margin:0;font-size:1rem}
+.meet .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.meet .actions:empty{display:none}
+.meet .button{min-height:44px;text-align:center}
+.meet .secondary:hover{background:#393939}
+@media(max-width:800px){#agenda{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+ .meet summary{grid-template-columns:66px 1fr}
+ .meet .name{padding:12px}
+ .meet .name strong{font-size:1.28rem}
+ .meet .button{width:100%}
+}
 </style></head>
- <body>
+ <body class="club-meets">
   <header class="site-header"><div class="container head"><a href="index.html">Les Archers de Châteaurenard</a><a href="concours.html">Concours</a></div></header>
   <main class="container">
 <h1 class="page-title">Nos concours</h1>
@@ -72,12 +103,13 @@ function render(data){
  for(const c of rows){
  const d=dt(c.date),end=dt(c.fin),box=add(root,'details','','meet'),head=add(box,'summary','')
  const cal=add(head,'span','','cal')
+ cal.setAttribute('aria-hidden','true')
  add(cal,'strong',d?d.getDate():'–');add(cal,'span',d?d.toLocaleDateString('fr-FR',{month:'short'}):'')
  const title=add(head,'span','','name')
  const fmt=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})
  add(title,'small',[c.discipline,d?fmt(d)+(end>d?' au '+fmt(end):''):'Date à préciser'].filter(Boolean).join(' · '))
  add(title,'strong',c.nom);if(c.lieu)add(title,'span',c.lieu)
- add(head,'span','+','plus')
+ add(title,'span','Détails et inscriptions','toggle')
  const body=add(box,'div','','more')
  for(const [name,value] of [['Horaires des départs',c.horaires],['Informations pratiques',c.infos]])if(value){add(body,'h3',name);add(body,'p',value)}
  const actions=add(body,'div','','actions')
