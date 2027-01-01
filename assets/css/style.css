@@ -438,3 +438,23 @@ main h1.page-title{font:italic 800 clamp(1.9rem,4vw,2.7rem)/1.16 var(--sport)}
 .page-title:after{display:none}
 .site-header .main-menu>li>.nav-line>a{font-family:var(--sport);padding-block:9px}
 @media(max-width:600px){.site-header .brand .club-logo{height:min(44px, var(--brand-size))}}
+.club-contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.club-contacts article,.club-info{background:white;border-radius:var(--card-radius,12px);padding:20px;overflow-wrap:anywhere;box-shadow:0 3px 10px #0001}
+.club-contacts article{display:flex;flex-direction:column;align-items:flex-start;border-top:4px solid var(--accent)}
+.club-contacts article span{display:grid;place-items:center;background:var(--navy);color:var(--accent);border-radius:50%;font:bold 25px/1 system-ui;width:46px;height:46px}
+.club-contacts article a{margin-top:auto;color:white;background:var(--navy);border-left:5px solid var(--accent);padding:11px 16px;border-radius:6px;font-weight:bold}
+#club-contact h2{margin:12px 0 6px;line-height:1.2;font-size:1.28rem;scroll-margin-top:135px}
+#club-contact p{margin:4px 0 14px;white-space:pre-line}
+.club-info{margin-top:20px;border-left:4px solid var(--orange)}
+.club-info a{color:inherit;text-decoration:underline}
+.site-footer.club-foot{padding:var(--pad) 0;background:var(--base);color:var(--copy);border-top:var(--lineSize) solid var(--edge);font-size:.92rem;overflow-wrap:anywhere}
+.club-strip,.club-strip nav{display:flex;align-items:center;gap:var(--gap);flex-wrap:wrap}
+.club-strip{min-height:var(--minHeight);justify-content:center}
+.club-strip img{object-fit:contain}
+.club-sign{flex:1 1 200px}
+.club-sign em{display:block;font-size:.92em}
+.club-strip nav{justify-content:center;row-gap:0}
+.club-strip nav a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.club-strip a.club-social{justify-content:center;min-width:44px;color:var(--icons);font-size:var(--iconSize);font-weight:bold;text-decoration:none}
+@media(max-width:680px){.club-sign{text-align:center}.club-strip nav{width:100%}.club-strip{row-gap:6px}}
+html[style*="--club-margin"] main.container{max-width:var(--content-width);width:calc(100% - 2 * var(--club-margin))}
