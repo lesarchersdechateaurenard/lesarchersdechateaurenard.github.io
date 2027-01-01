@@ -88,7 +88,17 @@
           "cards": [
             {
               "title": "En salle",
-              "text": "Salle du moulin d'huile rue sainte anne 13160 chateaurenard\n\nJours et horaires : à compléter."
+              "text": "Salle du moulin d'huile rue sainte anne 13160 chateaurenard\n\n",
+              "slots": [
+                {
+                  "day": "LUNDI",
+                  "hours": "17h30 - 22h00"
+                },
+                {
+                  "day": "MARDI",
+                  "hours": "17h30 - 22h00"
+                }
+              ]
             },
             {
               "title": "En extérieur",
