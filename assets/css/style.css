@@ -12,7 +12,7 @@
   --navy-soft: var(--navy);
   --orange: #f58216;
   --orange-light: #ff9a2f;
-  --bg: #ffb66d;
+  --surface: #f3f4f5;
   --ink: var(--navy);
   --muted: #64748b;
   --line: #dce3eb;
@@ -402,7 +402,6 @@ footer a {
 .cms-text ul, .cms-text ol { padding-left: 1.4rem; }
 .cms-text img { max-width: 100%; height: auto; }
 
-body{background:var(--surface)}
 .site-header{box-shadow:none;border-bottom:1px solid #ffffff20}
 .site-header .club-logo{border:0;height:min(56px,var(--brand-size))}
 .site-header .head{max-width:1160px}
