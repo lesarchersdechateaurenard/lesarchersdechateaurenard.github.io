@@ -69,7 +69,7 @@ function renderHome(host,page,articles,media=path=>path){
  for(const c of cards){
   if(c.hidden||!/^([a-z0-9-]+)\.html$/.test(c.link_url))continue
   const link=add(links,'a');link.href=c.link_url
-  const icon=icons[cards.indexOf(c)]||icons[0]
+  const icon=icons[c===cards.at(-1)?3:c===cards.at(-2)?2:cards.indexOf(c)]||icons[0]
   link.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icon+'"/></svg>')
   const label=add(link,'div')
   add(label,'h3','',c.title)

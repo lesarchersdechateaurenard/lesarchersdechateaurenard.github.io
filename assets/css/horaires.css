@@ -1,0 +1,11 @@
+.venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:16px;margin:22px 0}
+.venues article,.venue-info{background:white;border-radius:10px;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 3px 12px #0001}
+.venues h2,.venue-info h2{margin:0;font:italic 800 1.45rem/1.2 var(--sport);text-transform:uppercase}
+.venues h2{background:var(--navy);color:white;padding:13px 18px;border-left:7px solid var(--orange)}
+.venues p,.venue-info p{white-space:pre-line;margin:0}
+.venues p{padding:16px 18px}
+.venues ul{list-style:none;padding:0 18px 14px;margin:0}
+.venues li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:10px 0;border-top:1px solid #ddd}
+.venues strong{border-left:4px solid var(--orange);padding-left:9px}
+.venue-info{padding:16px 18px;border-left:6px solid var(--orange);margin-bottom:20px}
+.venue-info h2{font-size:1.2rem;margin-bottom:6px}

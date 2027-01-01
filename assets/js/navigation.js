@@ -48,12 +48,13 @@ function clubHeader(host, config) {
   function list(items,depth){
     const ul=make('ul',depth?'dropdown':'main-menu')
     for(const entry of items){
+      if(entry.hidden===true)continue
       if(!/^[a-z0-9][a-z0-9-]*\.html$/.test(entry.url))continue
       const li=make('li'), line=make('div','nav-line'), a=make('a','',entry.label)
       a.href=entry.url
       if(page===entry.url)a.setAttribute('aria-current','page')
       line.append(a);li.append(line)
-      if(depth<2&&entry.children?.length){
+      if(depth<2&&entry.children?.some(child=>child.hidden!==true)){
         const sub=list(entry.children,depth+1)
         line.append(control('Sous-menu '+entry.label,sub,'disclosure'))
         li.append(sub)
