@@ -9,3 +9,13 @@
 .venues strong{border-left:4px solid var(--orange);padding-left:9px}
 .venue-info{padding:16px 18px;border-left:6px solid var(--orange);margin-bottom:20px}
 .venue-info h2{font-size:1.2rem;margin-bottom:6px}
+.venue-photo img{width:100%;height:clamp(130px,18vw,220px);object-fit:cover;display:block}
+.venue-placeholder{height:58px;background:repeating-linear-gradient(115deg,#ffffff08 0 2px,transparent 2px 12px),var(--navy);color:var(--orange);display:flex;align-items:center;justify-content:flex-end;overflow:hidden}
+.venue-placeholder span{font:110px/1 system-ui;transform:translate(-12px,4px)}
+.venues .venue-address{font-weight:bold;padding-bottom:4px}
+.venue-route{display:inline-block;margin:4px 18px 16px;padding:11px 16px;background:var(--orange);color:var(--navy);font-weight:bold;border-radius:6px}
+.venue-group,.venue-season,.venue-closed{display:block;flex-basis:100%;white-space:pre-line}
+.venue-season{font-weight:bold;color:#53473f}
+.venues article>.venue-season,.venues article>.venue-closed{margin:12px 18px 0}
+.venue-closed{background:#fff1df;border-left:4px solid var(--orange);padding:9px 12px;font-weight:600}
+.venues li>*{min-width:0}
